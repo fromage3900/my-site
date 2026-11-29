@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Resonant Wilds — Complete Test Preview</title>
+<meta name="robots" content="noindex"/>
+<style>
+html,body{height:100%;margin:0;background:#201a36;color:#fff8fb;font-family:system-ui,sans-serif}
+main{min-height:100%;display:grid;place-content:center;gap:1rem;text-align:center;padding:2rem}
+a{color:#b6f3fa;font-weight:700}small{color:#dfcde9}
+</style>
+<link rel="stylesheet" href="../wix/studio-atelier-theme.css?v=20261125a">
+</head>
+<body>
+<nav class="portfolio-atelier-bar" aria-label="Portfolio navigation"><a class="atelier-brand" href="../wix/index.html">Brennan Shepherd</a><a href="../wix/studio-3d-viewer.html">3D Studio</a><a href="../resonant-wilds/">Classic Build</a></nav>
+  <main>
+<h1>♪ Resonant Wilds — Complete Preview</h1>
+<p>Opening the updated Melusina V2, crisp Kuwahara, Liquid Glass and WebAudio build.</p>
+<p><a id="game" href="https://headless-ztpfwllexrs-brennanshepherd390-1412.wix-site-host.com/?avatar=melusina2&amp;kuwahara=1&amp;glass=1">Open the complete test game</a></p>
+<small>The original Resonant Wilds release remains unchanged.</small>
+</main>
+<script>
+const query=new URLSearchParams(location.search);
+if(!query.has('avatar')) query.set('avatar','melusina2');
+if(!query.has('kuwahara')) query.set('kuwahara','1');
+if(!query.has('glass')) query.set('glass','1');
+const next='https://headless-ztpfwllexrs-brennanshepherd390-1412.wix-site-host.com/?'+query.toString();
+document.getElementById('game').href=next;
+location.replace(next);
+</script>
+</body>
+</html>

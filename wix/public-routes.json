@@ -5,12 +5,9 @@
     "curated-art.html",
     "world-bible.html",
     "melodia-living-worlds.html",
-    "resume.html",
     "hero-renders.html",
     "zbrush-breakdown.html",
     "shader-breakdowns.html",
-    "cosmic-orrery.html",
-    "application-hub.html",
     "pipeline.html"
   ],
   "secondary_case_studies": [
@@ -50,6 +47,7 @@
     "art-test-readiness.html",
     "baroque-grotto.html",
     "commissions.html",
+    "contact-sheets.html",
     "credits.html",
     "design-specs.html",
     "geometry-nodes.html",
@@ -69,8 +67,12 @@
     "space-cathedral.html",
     "surreal-architecture.html",
     "touchdesigner-architecture.html",
+    "touchdesigner-showreel.html",
     "universal-material-impact.html",
-    "touchdesigner-showreel.html"
+    "faraway-mother-couture.html",
+    "cosmic-orrery.html",
+    "application-hub.html",
+    "resume.html"
   ],
   "targeted_evidence": [
     "melusina-model-tooling.html",

@@ -1,0 +1,121 @@
+name: Portfolio branch checks (no deployment)
+on:
+  push:
+    branches: ['portfolio/**']
+  pull_request:
+    paths:
+      - 'wix/**'
+      - 'index.html'
+      - 'sitemap.xml'
+      - 'tools/**'
+      - 'content/**'
+      - '.github/workflows/portfolio-pr-review.yml'
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate portfolio changes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build art derivatives for link validation
+        run: |
+          python -m pip install pillow
+          python tools/build_curated_art_derivatives.py
+      - name: Verify syntax and portfolio constraints
+        run: |
+          node --check wix/melodia-site-nav.js
+          node --check wix/celestial-brush-sitewide.js
+          node --check wix/celestial-brush-overlay-engine.js
+          node --check wix/melodia-editorial.js
+          node --check wix/curated-art-viewer.js
+          node --check wix/melodia-photobooth.js
+          python tools/validate_assets.py
+          python tools/check_stale_render_archive.py
+          python tools/build_restored_website.py
+          python tools/verify_showcase_polish.py
+          python tools/verify_sendoff_freeze.py
+          python tools/verify_recruiter_focus.py
+          python tools/verify_visual_folio_preservation.py
+          python tools/verify_sitewide_celestial_and_technical.py
+      - name: Check internal links and public-route hygiene
+        shell: pwsh
+        run: ./tools/validate_portfolio.ps1
+
+  screenshots:
+    name: Capture local branch screenshots
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture desktop and mobile previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome-stable || command -v google-chrome || command -v chromium-browser || command -v chromium || true)"
+          if [ -z "$CHROME" ]; then echo "Chrome unavailable"; exit 1; fi
+          mkdir -p visual-qa
+          python tools/build_restored_website.py
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/portfolio-preview-http.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" >/dev/null 2>&1 || true' EXIT
+          sleep 1
+          capture() {
+            timeout 35s "$CHROME" --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+              --disable-extensions --disable-background-networking --hide-scrollbars --mute-audio \
+              --window-size="$1,$2" --virtual-time-budget=1500 \
+              --screenshot="$PWD/visual-qa/$3" "http://127.0.0.1:4173/$4"
+            test -s "visual-qa/$3"
+          }
+          capture 390 844 home-mobile.png wix/index.html
+          capture 390 1800 home-mobile-long.png wix/index.html
+          capture 1440 1000 home-desktop.png wix/index.html
+          capture 1440 1600 home-desktop-long.png wix/index.html
+          capture 390 1200 public-home-mobile.png _recruiter_release/wix/index.html
+          capture 1440 1100 public-home-desktop.png _recruiter_release/wix/index.html
+          capture 390 1200 public-selected-mobile.png _recruiter_release/wix/curated-art.html
+          capture 1440 1100 public-selected-desktop.png _recruiter_release/wix/curated-art.html
+          capture 390 1200 public-technical-mobile.png _recruiter_release/wix/technical-art.html
+          capture 1440 1500 public-technical-desktop.png _recruiter_release/wix/technical-art.html
+          capture 390 3700 public-technical-mobile-full.png _recruiter_release/wix/technical-art.html
+          capture 1440 3400 public-technical-desktop-full.png _recruiter_release/wix/technical-art.html
+          capture 390 1000 original-home-mobile.png _recruiter_release/wix/index.html
+          capture 1440 1080 original-home-desktop.png _recruiter_release/wix/index.html
+          capture 390 1300 original-moodboard-mobile.png _recruiter_release/wix/portfolio-moodboard.html
+          capture 1440 1100 original-moodboard-desktop.png _recruiter_release/wix/portfolio-moodboard.html
+          capture 390 1000 original-photo-studio-mobile.png _recruiter_release/wix/melusina-photo-studio.html
+          capture 1440 1000 original-photo-studio-desktop.png _recruiter_release/wix/melusina-photo-studio.html
+          capture 1440 950 original-3d-viewer-desktop.png _recruiter_release/wix/realtime-3d-viewer.html
+          capture 1440 950 original-living-worlds-desktop.png _recruiter_release/wix/melodia-living-worlds.html
+          # The Folio's WebGL composer may exceed the headless runner's 35s
+          # software-GPU budget. Keep this a diagnostic capture, never a blocker.
+          # Sitewide/default homepage screenshots above remain mandatory.
+          if ! capture 1440 1000 original-traveling-folio-desktop.png _recruiter_release/melodia/folio/index.html; then
+            echo "::warning::Traveling Folio software-WebGL screenshot timed out; original route and assets passed release validation."
+          fi
+          capture 390 844 constellation-brush-mobile.png _recruiter_release/wix/constellation-brush.html
+          capture 1440 900 constellation-brush-desktop.png _recruiter_release/wix/constellation-brush.html
+          capture 390 1100 environments-mobile.png wix/world-bible.html
+          capture 1440 1000 environments-desktop.png wix/world-bible.html
+          capture 390 1100 selected-art-mobile.png wix/curated-art.html
+          capture 1440 1000 recruiter-desktop.png wix/recruiter-one-sheet.html
+          capture 390 1200 moodboard-mobile.png wix/portfolio-moodboard.html
+          capture 1440 1100 moodboard-desktop.png wix/portfolio-moodboard.html
+          capture 390 1200 photo-studio-mobile.png wix/melusina-photo-studio.html
+          capture 1440 1100 photo-studio-desktop.png wix/melusina-photo-studio.html
+          capture 390 2600 moodboard-mobile-long.png wix/portfolio-moodboard.html
+          capture 1440 2600 moodboard-desktop-long.png wix/portfolio-moodboard.html
+          capture 390 2200 photo-studio-mobile-long.png wix/melusina-photo-studio.html
+          capture 1440 2200 photo-studio-desktop-long.png wix/melusina-photo-studio.html
+          python -m pip install --quiet playwright pillow
+          python tools/smoke_sitewide_celestial.py "$CHROME"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview-${{ github.sha }}
+          path: visual-qa/*.png
+          if-no-files-found: error
+          retention-days: 7

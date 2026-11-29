@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-page="hero-renders">
 <head>
 <meta charset="utf-8" />
@@ -9,26 +9,214 @@
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Hero Renders | Brennan Shepherd</title>
 <meta name="description" content="Reviewed character and Unreal environment renders from Brennan Shepherd's Melodia portfolio." />
-<meta property="og:title" content="Hero Renders — Brennan Shepherd" />
+<meta property="og:title" content="Hero Renders â€” Brennan Shepherd" />
 <meta property="og:type" content="website" />
 <meta property="og:description" content="Reviewed character and Unreal environment renders from Brennan Shepherd's Melodia portfolio." />
 <meta property="og:url" content="https://fromage3900.github.io/my-site/wix/hero-renders.html" />
-<meta property="og:image" content="https://fromage3900.github.io/my-site/generated/assets/unreal/hero-hero-level-20260708-190653-1920x1080.png" />
-<meta property="og:image:alt" content="Brennan Shepherd — stylized environment and technical art from Melodia" />
+<meta property="og:image" content="https://fromage3900.github.io/my-site/generated/assets/unreal/faraway_hero_heart_gate.webp" />
+<meta property="og:image:alt" content="Brennan Shepherd â€” stylized environment and technical art from Melodia" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://fromage3900.github.io/my-site/generated/assets/unreal/hero-hero-level-20260708-190653-1920x1080.png" />
+<meta name="twitter:image" content="https://fromage3900.github.io/my-site/generated/assets/unreal/faraway_hero_heart_gate.webp" />
 <link rel="canonical" href="https://fromage3900.github.io/my-site/wix/hero-renders.html" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
-<link rel="stylesheet" href="melodia-luxury-type.css?v=20260921p1">
+<link rel="stylesheet" href="melodia-tokens.css?v=20261030"><link rel="stylesheet" href="melodia-luxury-type.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-editorial.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-fashion-editorial.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-premium-system.css?v=20260921p1">
 <link rel="stylesheet" href="enhanced-cosmic-hero-premium.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-visual-breakdown.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-editorial-polish.css?v=20260921p1">
+
+<style>
+  /* 2026-10-11 Curated Hero Landscapes & Motion Styles */
+  .curated-vistas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 1.75rem;
+    margin-top: 1.75rem;
+  }
+  .vista-card {
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .vista-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(147, 197, 253, 0.4);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  }
+  .vista-card-wide {
+    grid-column: 1 / -1;
+  }
+  .vista-media-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #020617;
+    overflow: hidden;
+  }
+  .vista-card-wide .vista-media-frame {
+    aspect-ratio: 21 / 9;
+  }
+
+  .vista-media-frame-panorama {
+    aspect-ratio: 12 / 5;
+  }
+  .melodia-panorama-review-card.capture-missing .vista-media-frame picture {
+    display: none;
+  }
+  .melodia-panorama-review-card.capture-missing .vista-media-frame::after {
+    content: "Capture pending — run the local UE capture + webfront prep commands";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    color: #bae6fd;
+    background: linear-gradient(135deg, rgba(2,6,23,0.96), rgba(30,27,75,0.92));
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .vista-media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .vista-card:hover .vista-media-frame img {
+    transform: scale(1.025);
+  }
+  .vista-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(10, 15, 29, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #bae6fd;
+    font-weight: 500;
+  }
+  .vista-details {
+    padding: 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .vista-details h3 {
+    font-size: 1.18rem;
+    margin: 0 0 0.4rem 0;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+  .vista-caption {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.45;
+  }
+  .vista-note {
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 2rem;
+    margin-top: 1.75rem;
+  }
+  .motion-card {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .motion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+  }
+  .motion-player-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #090b10;
+    overflow: hidden;
+  }
+  .motion-player-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .motion-badge {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    font-weight: 500;
+  }
+  .motion-details {
+    padding: 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .motion-details h3 {
+    font-size: 1.18rem;
+    margin: 0 0 0.4rem 0;
+    font-weight: 600;
+    color: #0f172a;
+  }
+  .motion-caption {
+    font-size: 0.88rem;
+    color: #334155;
+    margin: 0 0 0.5rem 0;
+    line-height: 1.45;
+  }
+  .motion-note {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 768px) {
+    .curated-vistas-grid,
+    .motion-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<!-- Removed obsolete lilac stylesheet; Night Velvet uses plum tokens. -->
 </head>
 <body>
-<div class="melodia-shell fashion-mode" data-mg="soft" data-hero="cosmic" data-visual="lookbook" data-effects="starfield,orrery,holo,magical" data-nav-cta="application-hub.html" data-nav-cta-label="Application hub">
+<div class="melodia-shell fashion-mode" data-mg="off" data-hero="editorial" data-visual="lookbook" data-effects="none" data-nav-cta="application-hub.html" data-nav-cta-label="Application hub">
 <header class="shell-nav" aria-label="Portfolio navigation">
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-copy="global.brand">Brennan Shepherd</span></a>
   <nav class="nav-links" aria-label="Sections"></nav>
@@ -40,10 +228,10 @@
   <div class="parallax-layer-2" aria-hidden="true"></div>
   <div class="parallax-layer-5" aria-hidden="true"><div class="orrery-system"><div class="orrery-core"></div></div></div>
   <div class="parallax-layer-6" aria-hidden="true"></div>
-  <div class="parallax-layer-7" aria-hidden="true"><img id="heroLeadImage" data-hero-lock="melusina" src="../generated/assets/unreal/nikki9-melusina-morning-hero.webp" alt="Melusina Morning — reviewed nine-pass realtime lookdev hero" /></div>
+  <div class="parallax-layer-7" aria-hidden="true"><img id="heroLeadImage" data-hero-lock="melusina" src="../generated/assets/unreal/nikki9-melusina-morning-hero.webp" alt="Melusina Morning â€” reviewed nine-pass realtime lookdev hero" /></div>
   <div class="parallax-layer-8">
   <div class="hero-inner">
-    <p class="kicker magazine-kicker" data-copy="pages.hero-renders.hero.kicker">Brennan Shepherd · Beauty plates</p>
+    <p class="kicker magazine-kicker" data-copy="pages.hero-renders.hero.kicker">Brennan Shepherd Â· Beauty plates</p>
     <h1 id="page-title" data-copy="pages.hero-renders.hero.headline">Current visual evidence.</h1>
     <p class="lede" data-copy="pages.hero-renders.hero.lede">Character beauty frames and Unreal environment stills, edited as one living lookbook and refreshed as new captures arrive.</p>
     <div class="hero-actions"><a class="button primary button-premium-primary" href="curated-art.html">Selected art</a><a class="button button-premium" href="melodia-stage-character.html">Melusina stage</a><a class="button button-premium" href="sakura-case-study.html">Sakura case study</a></div>
@@ -54,10 +242,10 @@
 
 <section class="band paper fashion-band ivory" data-surface="ivory" id="lead-lookbook">
   <div class="inner">
-    <div class="viz-rule" aria-hidden="true"><span class="glyph">♪ lead plate</span></div>
+    <div class="viz-rule" aria-hidden="true"><span class="glyph">â™ª lead plate</span></div>
     <div class="nikki-outfit-board">
       <div>
-        <p class="nikki-outfit-label">Lookbook · Melusina</p>
+        <p class="nikki-outfit-label">Lookbook Â· Melusina</p>
         <h2 class="nikki-outfit-title">One character, four worlds.</h2>
         <p class="human-lede">A character beauty frame opens the page; environment pillars and shader studies follow beneath it as one continuous visual sequence.</p>
       </div>
@@ -66,12 +254,465 @@
   </div>
 </section>
 
-<section class="band astral fashion-band" id="accepted-td-aaa-20260923">
+
+
+<!-- FARAWAY MOTHER CAPSTONE COUTURE SHOWCASE SECTION -->
+<!-- FARAWAY MOTHER CAPSTONE COUTURE SHOWCASE SECTION -->
+<!-- FARAWAY MOTHER CAPSTONE COUTURE SHOWCASE SECTION -->
+<section class="band fashion-band" id="faraway-mother-curated" style="background: #0e0d14; border-top: 1px solid #2d2a3c; border-bottom: 1px solid #2d2a3c; padding: 4rem 0;">
+  <div class="inner" style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem;">
+    <div class="section-head" style="margin-bottom: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <p class="eyebrow magazine-kicker" style="color: #d4af5f;">Capstone Master Showcase</p>
+          <h2 style="font-family: Georgia, serif; font-size: 2.2rem; color: #ffffff; margin: 0.3rem 0;">Faraway Mother — Couture-Cymatic Architecture</h2>
+        </div>
+        <a class="button button-premium" href="faraway-mother-couture.html" style="border-color: #d4af5f; color: #d4af5f;">Explore Complete 9-Plate Dossier &rarr;</a>
+      </div>
+      <p style="color: #94a3b8; max-width: 820px; margin-top: 0.75rem; font-size: 1.05rem;">
+        Unreal Engine 5.8 live architecture featuring the 1.21M polygon Cathedral V2, the canonical Heart Gate and cascading HeroSilk ribbons, stepped artisan village terraces, and a 77,392-instance procedural Chladni flora ecosystem.
+      </p>
+    </div>
+
+    <!-- Master Plate VIII Hero Banner -->
+    <figure class="plate-frame" style="background: #16151f; border: 1px solid #2d2a3c; border-radius: 12px; overflow: hidden; margin-bottom: 2.5rem; box-shadow: 0 16px 40px rgba(0,0,0,0.6);">
+      <a href="faraway-mother-couture.html">
+        <img src="../generated/assets/unreal/faraway_plate_08_capstone_master_showcase.webp" alt="Faraway Mother Plate VIII — Capstone Master Showcase" style="width: 100%; height: auto; display: block; aspect-ratio: 3/2; object-fit: cover;" />
+      </a>
+      <figcaption style="padding: 1.25rem 1.5rem; background: rgba(22, 21, 31, 0.95); border-top: 1px solid #2d2a3c; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <span style="font-family: Georgia, serif; font-size: 1.15rem; color: #d4af5f;">Plate VIII · Capstone Master Showcase Overview</span>
+        <span style="font-size: 0.85rem; color: #94a3b8;">1.63M+ Procedural Polygons · 77,392 Instances · 100% Floor Support</span>
+      </figcaption>
+    </figure>
+
+    <!-- 3-Column Hero Vista Grid -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.75rem;">
+      <article style="background: #16151f; border: 1px solid #2d2a3c; border-radius: 12px; overflow: hidden;">
+        <div style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
+          <span style="position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(14,13,20,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(212,175,95,0.4); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; text-transform: uppercase; color: #d4af5f;">Heart Gate Hero</span>
+          <img src="../generated/assets/unreal/faraway_hero_nikki_godrays.webp" alt="The Faraway Heart Gate" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <div style="padding: 1.2rem;">
+          <h3 style="font-family: Georgia, serif; font-size: 1.1rem; color: #ffffff; margin: 0 0 0.35rem;">The Faraway Heart Gate</h3>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0; line-height: 1.45;">Turned acoustic halo ribs and gemstone node joints bathed in volumetric god rays at the 8km basin precipice.</p>
+        </div>
+      </article>
+
+      <article style="background: #16151f; border: 1px solid #2d2a3c; border-radius: 12px; overflow: hidden;">
+        <div style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
+          <span style="position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(14,13,20,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(212,175,95,0.4); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; text-transform: uppercase; color: #d4af5f;">Cathedral V2 Nave</span>
+          <img src="../generated/assets/unreal/faraway_cathedral_nave.webp" alt="Cathedral V2 Nave Interior" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <div style="padding: 1.2rem;">
+          <h3 style="font-family: Georgia, serif; font-size: 1.1rem; color: #ffffff; margin: 0 0 0.35rem;">Cathedral V2 Vaulted Nave</h3>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0; line-height: 1.45;">5-bay pointed-vault nave with Chladni acoustic floor medallions, gilded tracery, and 14,000 lm sacral illumination.</p>
+        </div>
+      </article>
+
+      <article style="background: #16151f; border: 1px solid #2d2a3c; border-radius: 12px; overflow: hidden;">
+        <div style="position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;">
+          <span style="position: absolute; top: 0.75rem; left: 0.75rem; background: rgba(14,13,20,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(212,175,95,0.4); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.68rem; text-transform: uppercase; color: #d4af5f;">Artisan Village</span>
+          <img src="../generated/assets/unreal/faraway_hero_village_twilight.webp" alt="Village Orchard Court" style="width: 100%; height: 100%; object-fit: cover;" />
+        </div>
+        <div style="padding: 1.2rem;">
+          <h3 style="font-family: Georgia, serif; font-size: 1.1rem; color: #ffffff; margin: 0 0 0.35rem;">Orchard Artisan Court</h3>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin: 0; line-height: 1.45;">Reading nooks, worktables, and 26 warm 2,700K lanterns illuminating stepped limestone terraces.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECT RUNTIME VISUAL MOTION SECTION -->
+<section class="band paper fashion-band ivory" id="runtime-motion-showcase" data-surface="ivory">
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Accepted hero suite · 23 Sep 2026</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Real-Time Motion Â· Video Proof</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="section-head">
       <div>
-        <p class="eyebrow magazine-kicker">TouchDesigner AAA · accepted render passports</p>
+        <p class="eyebrow magazine-kicker">Interactive Runtime Capture</p>
+        <h2>Direct Runtime Visual Motion Proof</h2>
+      </div>
+      <p class="human-lede">Real-time video recordings verifying continuous frame repainting, Slate brush rendering, responsive radial menus, and fluid Niagara particle bursts captured live from the Melodia runtime environment.</p>
+    </div>
+
+    <div class="motion-grid">
+      <!-- Video 1: Master Systems Showcase -->
+      <article class="motion-card">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="../generated/assets/unreal/hero-melusina-morning-pastoral-meadow.webp">
+            <source src="../public/melodia/videos/melodia-runtime-systems-showcase.mp4" type="video/mp4">
+            <source src="../public/melodia/videos/melodia-runtime-systems-showcase.webm" type="video/webm">
+            Your browser does not support high-definition video playback.
+          </video>
+          <div class="motion-badge">Verified 1080p Â· 60fps Motion</div>
+        </div>
+        <div class="motion-details">
+          <h3>Melodia Runtime Systems Showcase</h3>
+          <p class="motion-caption">High-definition motion showcase compiling interactive HUD, radial orrery, glassmorphic menus, and starlight particles.</p>
+          <p class="motion-note">Continuous motion capture presenting full interface integration with bespoke typography and verified 16:9 margins.</p>
+        </div>
+      </article>
+
+      <!-- Video 2: Overworld HUD Motion -->
+      <article class="motion-card">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="../generated/assets/unreal/contact-sheet-ui-niagara-convergence.webp">
+            <source src="../public/melodia/videos/overworld-ui-motion-verified.mp4" type="video/mp4">
+            <source src="../public/melodia/videos/overworld-ui-motion-verified.webm" type="video/webm">
+            Your browser does not support high-definition video playback.
+          </video>
+          <div class="motion-badge">Continuous Repaint Â· Verified</div>
+        </div>
+        <div class="motion-details">
+          <h3>Overworld HUD Motion Verification</h3>
+          <p class="motion-caption">Real-time screen capture of the Overworld HUD verifying dynamic dial repainting, quest log pulsing, and interactive button hover states.</p>
+          <p class="motion-note">Ensures zero frame-stutter and smooth Slate texture invalidation across gameplay camera maneuvers.</p>
+        </div>
+      </article>
+
+      <!-- Video 3: Click Sparkle Niagara Loop -->
+      <article class="motion-card">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="../generated/assets/unreal/contact-sheet-ui-niagara-convergence.webp">
+            <source src="../public/melodia/videos/niagara-sparkle-flipbook-loop.mp4" type="video/mp4">
+            <source src="../public/melodia/videos/niagara-sparkle-flipbook-loop.webm" type="video/webm">
+            Your browser does not support high-definition video playback.
+          </video>
+          <div class="motion-badge">Particle Burst Â· Flipbook</div>
+        </div>
+        <div class="motion-details">
+          <h3>Niagara Click Sparkle &amp; Flipbook Loop</h3>
+          <p class="motion-caption">Fluid particle burst loop featuring eight-frame starburst flipbooks with additive blending and soft falloff.</p>
+          <p class="motion-note">Sub-millisecond CPU dispatch with GPU particle simulations delivering delightful user interaction feedback.</p>
+        </div>
+      </article>
+
+      <!-- Video 4: Water Globule Loop -->
+      <article class="motion-card">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="../generated/assets/unreal/hero-melusina-morning-canopy-sanctuary.webp">
+            <source src="../public/melodia/videos/niagara-water-globule-loop.mp4" type="video/mp4">
+            <source src="../public/melodia/videos/niagara-water-globule-loop.webm" type="video/webm">
+            Your browser does not support high-definition video playback.
+          </video>
+          <div class="motion-badge">Volumetric NPR Â· Dynamics</div>
+        </div>
+        <div class="motion-details">
+          <h3>Niagara Water Globule &amp; Caustic Dynamics</h3>
+          <p class="motion-caption">Refractive stylized water particle simulations with dynamic surface tension wobble and chromatic caustics.</p>
+          <p class="motion-note">Artistically tuned stylized water physics designed for magical girl spells and environmental fountains.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 2560x1440 CURATED HERO REALMS SECTION -->
+<section class="band astral fashion-band" id="curated-hero-realms-20261011">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Curated World Vistas Â· 2560Ã—1440</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">Atmospheric Realms &amp; Haute Lookdev</p>
+        <h2>Curated 2560Ã—1440 World Vistas &amp; Character Studies</h2>
+      </div>
+      <p class="human-lede">Four signature realms captured at full 2560Ã—1440 resolution â€” pastoral dawn meadows, prismatic crystal nave halls, calligraphic cherry blossoms, and twilight lunar archipelago â€” presented alongside the unified UI &amp; particle convergence audit.</p>
+    </div>
+
+    <div class="curated-vistas-grid">
+      <!-- Melusina Morning Meadow -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-melusina-morning-pastoral-meadow.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-melusina-morning-pastoral-meadow.png" alt="Pastoral meadow bathed in dawn mist with gentle wildflower breezes and distant floating peaks" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Melusina Morning</div>
+        </div>
+        <div class="vista-details">
+          <h3>Melusina Morning â€” Pastoral Meadow Vista</h3>
+          <p class="vista-caption">Dawn mist drifting through serene wildflower terraces and harmonic stone pavilions.</p>
+          <p class="vista-note">Soft dawn sunlight illuminating sweeping wildflower carpet, procedural blossom drifts, and floating mountain archipelago.</p>
+        </div>
+      </article>
+
+      <!-- Melusina Morning Canopy Chamber -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-melusina-morning-canopy-sanctuary.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-melusina-morning-canopy-sanctuary.png" alt="Architectural interior view of carved wooden canopy bed framed by open garden terrace" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Melusina Morning</div>
+        </div>
+        <div class="vista-details">
+          <h3>Melusina Morning â€” Canopy Bed Chamber</h3>
+          <p class="vista-caption">Warm lacquer beams and soft embroidered canopy curtains overlooking tranquil morning gardens.</p>
+          <p class="vista-note">Intimate architectural framing capturing warm interior lacquer and cascading terrace light.</p>
+        </div>
+      </article>
+
+      <!-- Melusina Morning Regalia Portrait -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-melusina-morning-regalia-portrait.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-melusina-morning-regalia-portrait.png" alt="Hero character portrait framed by delicate stardust halos and soft pastel cel lighting" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Character Lookdev</div>
+        </div>
+        <div class="vista-details">
+          <h3>Melusina â€” Morning Regalia Portrait</h3>
+          <p class="vista-caption">Hero silhouette adorned in crystalline ornaments under gentle pastel morning illumination.</p>
+          <p class="vista-note">Haute couture character lookdev featuring iridescent velvet sheen, pearlescent embroidery, and celestial stardust halo.</p>
+        </div>
+      </article>
+
+      <!-- Kaleido Nave Prismatic Colonnade -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-kaleido-nave-prismatic-colonnade.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-kaleido-nave-prismatic-colonnade.png" alt="Monumental crystal colonnade with refractive prismatic caustics and mirrored sanctuary reflections" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Kaleido Nave</div>
+        </div>
+        <div class="vista-details">
+          <h3>Kaleido Nave â€” Prismatic Starlight Colonnade</h3>
+          <p class="vista-caption">Vaulted crystal spires refracting cosmic starlight across reflective marble walkways.</p>
+          <p class="vista-note">Cathedral nave composition featuring faceted crystal columns, celestial reflection planes, and luminous floating islands.</p>
+        </div>
+      </article>
+      <!-- Rejected Kaleido camera capture archived on 2026-11-15. -->
+
+      <!-- Sakura Dream Inkline Shrine -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-sakura-dream-ink-shrine.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-sakura-dream-ink-shrine.png" alt="Delicate cherry blossom garden with clean calligraphic inking and soft watercolor shading" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Sakura Dream</div>
+        </div>
+        <div class="vista-details">
+          <h3>Sakura Dream â€” Inkline Shrine Path</h3>
+          <p class="vista-caption">Ancestral stone lantern pathway winding beneath blooming cherry branches and falling petals.</p>
+          <p class="vista-note">Stylized inkline contour shading paired with soft watercolor foliage washes and floating petal motes.</p>
+        </div>
+      </article>
+
+      <!-- Sakura Dream Blossom Canopy -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-sakura-dream-blossom-canopy.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-sakura-dream-blossom-canopy.png" alt="Expansive wide angle view across blooming cherry canopy framing misty mountain ridges" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Sakura Dream</div>
+        </div>
+        <div class="vista-details">
+          <h3>Sakura Dream â€” Blossom Canopy Vista</h3>
+          <p class="vista-caption">Sweeping canopy of pink blossoms overlooking quiet misty valleys and tiered stone roofs.</p>
+          <p class="vista-note">Atmospheric depth layering vibrant magenta foliage against delicate lavender distance fog.</p>
+        </div>
+      </article>
+
+      <!-- Fallen Moon Lunar Archipelago -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-fallen-moon-lunar-archipelago.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-fallen-moon-lunar-archipelago.png" alt="Shattered lunar islands suspended in cosmic starlight with radiant crystal flora" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Fallen Moon</div>
+        </div>
+        <div class="vista-details">
+          <h3>Fallen Moon â€” Lunar Archipelago</h3>
+          <p class="vista-caption">Floating celestial fragments glowing with subtle violet bioluminescence amidst cosmic nebula dust.</p>
+          <p class="vista-note">Dramatic celestial horizon juxtaposing dark mineral silhouettes with luminous cosmic nebula gradients.</p>
+        </div>
+      </article>
+
+      <!-- Fallen Moon Twilight Crater -->
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/hero-fallen-moon-twilight-crater.webp" type="image/webp">
+            <img src="../generated/assets/unreal/hero-fallen-moon-twilight-crater.png" alt="Crystalline crater basin filled with celestial dust clouds and ancient stone pillars" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">2560Ã—1440 Â· Fallen Moon</div>
+        </div>
+        <div class="vista-details">
+          <h3>Fallen Moon â€” Twilight Crater Basin</h3>
+          <p class="vista-caption">Quiet twilight sanctuary cradled within ancient meteorite basins under starry skies.</p>
+          <p class="vista-note">Subtle rim lighting catching geometric mineral facets across an expansive tranquil basin.</p>
+        </div>
+      </article>
+
+      <!-- Master Convergence Contact Sheet -->
+      <article class="vista-card vista-card-wide">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="../generated/assets/unreal/contact-sheet-ui-niagara-convergence.webp" type="image/webp">
+            <img src="../generated/assets/unreal/contact-sheet-ui-niagara-convergence.png" alt="Comprehensive six-panel lookbook contact sheet demonstrating unified UI, Slate brushes, and Niagara particle systems" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">Audit Master Â· 2540Ã—2845 Matrix</div>
+        </div>
+        <div class="vista-details">
+          <h3>Unified UI &amp; Niagara Particle Convergence â€” Master Audit Matrix</h3>
+          <p class="vista-caption">Six-panel contact sheet validating harmonious styling across Overworld HUD, Bow HUD, Start Menu, Cosmic Orrery, Click Sparkles, and Quill Cursor.</p>
+          <p class="vista-note">Rigorous visual quality inspection proving consistent typography, golden ratios, and particle repainting across all core gameplay interfaces.</p>
+        </div>
+      </article>
+
+      <!-- Faraway Mother Master Lookbook & Infold Shading Suite -->
+      <article class="vista-card vista-card-wide">
+        <div class="vista-media-frame">
+          <picture>
+            <source srcset="contact-sheets/Faraway_Biome_Placement_Contact_Sheet.webp" type="image/webp">
+            <img src="contact-sheets/Faraway_Biome_Placement_Contact_Sheet.png" alt="Infold-standard contact sheet demonstrating Level Placement, Copernicus texture synthesis, and anime lookdev shading across Faraway Mother" loading="lazy" decoding="async">
+          </picture>
+          <div class="vista-badge">Lookbook Suite Â· Infold Production Bar</div>
+        </div>
+        <div class="vista-details">
+          <h3>Faraway Mother â€” Architectural Staging &amp; Infold Shading Lookbook</h3>
+          <p class="vista-caption">Comprehensive six-view suite featuring level placement master blueprints, Copernicus procedural texture synthesis, wireframe-to-anime comparative shading matrices, and Nanite scalability benchmarks.</p>
+          <p class="vista-note">Engineered to AAA Infold / HoYoverse visual benchmarks with live Unreal Engine staging and full Houdini Engine procedural integration.</p>
+          <div style="margin-top: 1rem;">
+            <a class="button button-premium-primary" href="contact-sheets.html" style="display: inline-block; padding: 0.6rem 1.25rem; font-size: 0.82rem; text-decoration: none;">
+              Explore Full Contact Sheet Suite â†’
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+        <div class="showcase-cta-bar" style="margin-top:2.5rem; text-align:center; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a class="button button-premium-primary" href="contact-sheets.html">
+        Open Faraway Mother Master Contact Sheets â†’
+      </a>
+      <a class="button button-premium-primary" href="material-loop-gallery.html">
+        Open Standalone Material &amp; Video Suite â†’
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- MELODIA 5-LEVEL PANORAMA REVIEW SCAFFOLD: populated only by local deterministic captures -->
+<section class="band astral fashion-band" id="melodia-5level-panoramas-review">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Five-Level Panoramas · Review Branch</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">Deterministic UE 5.8 Capture Pipeline</p>
+        <h2>Melodia finalized five-level panoramic registry</h2>
+      </div>
+      <p class="human-lede">Review-only gallery scaffold for the House, KaleidoNave, Poitou v8, Sea Above, and Faraway Mother panoramic capture set. The cards intentionally stay in capture-pending state until the local UE run writes reviewed WebP and PNG fallback files into <code>generated/assets/melodia-5level-panoramas/</code>; this branch is not merged or deployed automatically.</p>
+    </div>
+    <div class="curated-vistas-grid">
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="house" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600_fallback.png" alt="House — Opening Terrain & Housing Kit — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>House — Opening Terrain & Housing Kit</h3>
+          <p class="vista-caption">House opening proof-of-concept panorama: Houdini terrain pad, modular housing kit, and deterministic baseline-level composition. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">House 21:9-class panoramic capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="kaleidonave" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600_fallback.png" alt="KaleidoNave — Prismatic Nave Panorama — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>KaleidoNave — Prismatic Nave Panorama</h3>
+          <p class="vista-caption">KaleidoNave panorama: Houdini-foundry architectural kit, cymatic nave rhythm, and calibrated interior/exterior sightline framing. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">KaleidoNave 21:9-class panoramic capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="poitou_v8" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600_fallback.png" alt="Poitou v8 — Canal City Panorama — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>Poitou v8 — Canal City Panorama</h3>
+          <p class="vista-caption">Poitou v8 panorama: canal-city architecture, CAD masonry and bridge modules, Chladni acoustic artifacts, and broad ecological motion. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">Poitou 21:9-class panoramic capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="poitou_v8" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600_fallback.png" alt="Poitou v8 — Hero Fletchling — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>Poitou v8 — Hero Fletchling</h3>
+          <p class="vista-caption">Hero Fletchling close-range composition inside the Poitou canal city, connecting the architectural proof to the living ecology layer. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">Poitou hero Fletchling capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="sea_above" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600_fallback.png" alt="Sea Above — Inverted Coast Panorama — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>Sea Above — Inverted Coast Panorama</h3>
+          <p class="vista-caption">Sea Above prototype panorama: inverted coastal monolith, floating-island material language, and wide calibrated sky-sea framing. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">Sea Above 21:9-class panoramic capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+
+      <article class="vista-card vista-card-wide melodia-panorama-review-card" data-level="faraway" data-capture-status="pending-local-capture">
+        <div class="vista-media-frame vista-media-frame-panorama">
+          <picture>
+            <source srcset="../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600.webp" type="image/webp">
+            <img src="../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600_fallback.png" alt="Faraway Mother — Orchard Ascent Panorama — Houdini, build123d, and Unreal Engine 5.8 panoramic render" loading="lazy" decoding="async" onerror="this.closest('.melodia-panorama-review-card').classList.add('capture-missing')">
+          </picture>
+          <div class="vista-badge">3840×1600 source · WebP/PNG &lt;450 KB · review branch</div>
+        </div>
+        <div class="vista-details">
+          <h3>Faraway Mother — Orchard Ascent Panorama</h3>
+          <p class="vista-caption">Faraway Mother blockout panorama: Houdini Chladni couture terrain, landmark HDAs, orchard ascent framing, and large-scale ecology. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.</p>
+          <p class="vista-note">Faraway Mother 21:9-class panoramic capture pending local UE render. Final dimensions, byte sizes, hashes, and capture method are recorded in <code>webfront_manifest.json</code> before merge review.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band astral fashion-band" id="accepted-td-aaa-20260923">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Accepted hero suite Â· 23 Sep 2026</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">TouchDesigner AAA Â· accepted render passports</p>
         <h2>Accepted realtime / procedural hero plates.</h2>
       </div>
       <p class="human-lede">Passport-accepted finals from the current TouchDesigner lookdev suite: character, creature, resonance, and spatial systems presented as finished portfolio evidence without claiming packaged gameplay.</p>
@@ -79,19 +720,19 @@
     <div class="image-grid lookbook-grid" aria-label="Melusina Morning hero renders">
       <a class="image-card fashion-frame landscape-loop-card" href="assets/touchdesigner/aaa_02_water_beauty_1080p.png">
         <img src="assets/touchdesigner/aaa_02_water_beauty_1080p.png" alt="Melusina Water Sanctuary triple-AAA beauty master" loading="eager" decoding="async" />
-        <div><h3>Water Sanctuary</h3><p>Melusina · caustic dispersion / cel beauty · 1920×1080</p></div>
+        <div><h3>Water Sanctuary</h3><p>Melusina Â· caustic dispersion / cel beauty Â· 1920Ã—1080</p></div>
       </a>
       <a class="image-card fashion-frame landscape-loop-card" href="assets/touchdesigner/aaa_01_sheep_beauty_1080p.png">
         <img src="assets/touchdesigner/aaa_01_sheep_beauty_1080p.png" alt="Choral Sheep Sanctuary triple-AAA beauty master" loading="lazy" decoding="async" />
-        <div><h3>Choral Sheep Sanctuary</h3><p>Creature / environment · embroidered fleece / anime grass · 1920×1080</p></div>
+        <div><h3>Choral Sheep Sanctuary</h3><p>Creature / environment Â· embroidered fleece / anime grass Â· 1920Ã—1080</p></div>
       </a>
       <a class="image-card fashion-frame landscape-loop-card" href="assets/touchdesigner/aaa_03_universe_foundry_beauty_1080p.png">
         <img src="assets/touchdesigner/aaa_03_universe_foundry_beauty_1080p.png" alt="Universe Foundry Faraway Mother resonance seam beauty master" loading="lazy" decoding="async" />
-        <div><h3>Universe Foundry</h3><p>Faraway Mother · resonance seam master · 1920×1080</p></div>
+        <div><h3>Universe Foundry</h3><p>Faraway Mother Â· resonance seam master Â· 1920Ã—1080</p></div>
       </a>
       <a class="image-card fashion-frame landscape-loop-card" href="assets/touchdesigner/aaa_05_escher_sanctuary_beauty_1080p.png">
         <img src="assets/touchdesigner/aaa_05_escher_sanctuary_beauty_1080p.png" alt="Escher Sanctuary astral celestial rings and recursive stairs beauty master" loading="lazy" decoding="async" />
-        <div><h3>Escher Sanctuary</h3><p>Procedural world · celestial rings / recursive stairs · 1920×1080</p></div>
+        <div><h3>Escher Sanctuary</h3><p>Procedural world Â· celestial rings / recursive stairs Â· 1920Ã—1080</p></div>
       </a>
     </div>
     <p class="viz-tech-dose" style="margin-top:1.25rem">These four plates are passport-accepted portfolio evidence; diagnostics and rejected captures remain outside the recruiter edit.</p>
@@ -100,13 +741,13 @@
 
 <section class="band astral fashion-band">
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Night shift · Canonical pillars</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Night shift Â· Canonical pillars</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="section-head"><div><p class="eyebrow magazine-kicker">World pillars</p><h2>Four worlds across shifting light.</h2></div><p class="human-lede">Day/night studies across the four canonical levels, with terrain-forward framing and links to the full case-study breakdowns.</p></div>
     <div class="image-grid lookbook-grid" id="pillarTerrainGrid">
-      <a class="image-card fashion-frame landscape-loop-card" href="melodia-stage-character.html"><img src="../generated/assets/unreal/nikki9-melusina-morning-hero.webp" alt="L_MelusinaMorning reviewed nine-pass realtime lookdev" loading="lazy" /><div><h3>L_MelusinaMorning</h3><p>Nine-pass realtime lookdev · reviewed environment study</p></div></a>
-      <a class="image-card fashion-frame landscape-loop-card" href="sakura-case-study.html"><img src="../generated/assets/portfolio-scan/sakura-surfaces-grid.png" alt="L_SakuraDream surface-family material study" loading="lazy" /><div><h3>L_SakuraDream</h3><p>Surface-family study · supporting world evidence</p></div></a>
-      <a class="image-card fashion-frame landscape-loop-card" href="space-cathedral.html"><img src="../generated/assets/ornaments/rose_window_komikaze_front.png" alt="L_KaleidoNave rose-window ornament study" loading="lazy" /><div><h3>L_KaleidoNave</h3><p>Rose-window study · architectural evidence</p></div></a>
-      <a class="image-card fashion-frame landscape-loop-card" href="pcg-system-impact.html"><img src="../generated/assets/unreal/hero-hero-level-20260625-055343-1920x1080.png" alt="L_FallenMoon supporting crater terrain-form study" loading="lazy" /><div><h3>L_FallenMoon</h3><p>Crater terrain-form study · environment evidence</p></div></a>
+      <a class="image-card fashion-frame landscape-loop-card" href="melodia-stage-character.html"><img src="../generated/assets/unreal/nikki9-melusina-morning-hero.webp" alt="Melusina Morning reviewed nine-pass realtime lookdev" loading="lazy" /><div><h3>Melusina Morning</h3><p>Nine-pass realtime lookdev Â· reviewed environment study</p></div></a>
+      <a class="image-card fashion-frame landscape-loop-card" href="sakura-case-study.html"><img src="../generated/assets/portfolio-scan/sakura-surfaces-grid.png" alt="Sakura Dream surface-family material study" loading="lazy" /><div><h3>Sakura Dream</h3><p>Surface-family study Â· supporting world evidence</p></div></a>
+      <a class="image-card fashion-frame landscape-loop-card" href="space-cathedral.html"><img src="../generated/assets/ornaments/rose_window_komikaze_front.png" alt="Kaleido Nave rose-window ornament study" loading="lazy" /><div><h3>Kaleido Nave</h3><p>Rose-window study Â· architectural evidence</p></div></a>
+      <a class="image-card fashion-frame landscape-loop-card" href="pcg-system-impact.html"><img src="../generated/assets/unreal/hero-hero-level-20260625-055343-1920x1080.png" alt="Fallen Moon supporting crater terrain-form study" loading="lazy" /><div><h3>Fallen Moon</h3><p>Crater terrain-form study Â· environment evidence</p></div></a>
     </div>
     <p class="viz-tech-dose" style="margin-top:1.25rem">Space Cathedral Escher system: explore the <a href="application-hub.html#logic">interactive graph on the Architecture Hub</a>, or open the <a href="world-bible.html">World Bible</a> for art direction.</p>
   </div>
@@ -114,8 +755,8 @@
 
 <section class="band paper fashion-band ivory" id="escher" data-surface="ivory">
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Escher · Space Cathedral</span><span class="diamond" aria-hidden="true"></span></div>
-    <div class="section-head"><div><h2>Impossible rooms under the nave.</h2></div><p class="human-lede">Six <code>GB_ESCHER_*</code> builders port to <code>PCG_Escher*</code> — open the tessellation graph on the hub, then return to these supporting plates.</p></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Escher Â· Space Cathedral</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head"><div><h2>Impossible rooms under the nave.</h2></div><p class="human-lede">Procedural spatial architecture and tessellation graphs â€” open the tessellation graph on the hub, then return to these supporting plates.</p></div>
     <div class="viz-spine">
       <article class="viz-beat">
         <a class="viz-plate" href="application-hub.html#logic">
@@ -123,30 +764,19 @@
           <div class="viz-caption"><strong>Cathedral ornament language</strong><span>Supporting rose-window study</span></div>
         </a>
         <div class="viz-copy">
-          <h3>Relativity · Penrose · Belvedere · Waterfall.</h3>
+          <h3>Relativity Â· Penrose Â· Belvedere Â· Waterfall.</h3>
           <p>Drag the hub tessellation for the math read; this plate isolates the ornamental language and procedural architecture direction.</p>
-          <a class="viz-link" href="application-hub.html#logic">Open Escher graph →</a>
+          <a class="viz-link" href="application-hub.html#logic">Open Escher graph â†’</a>
         </div>
       </article>
-      <article class="viz-beat is-flip">
-        <a class="viz-plate" href="../generated/assets/unreal/pcg-heatmap.png">
-          <img src="../generated/assets/unreal/pcg-heatmap.png" alt="PCG heatmap" loading="lazy" />
-          <div class="viz-caption"><strong>PCG heatmap</strong><span>Density proof</span></div>
-        </a>
-        <div class="viz-copy">
-          <h3>Instance density beside the beauty plate.</h3>
-          <p>Systems proof for reviewers who want the graph behind the sanctuary silhouette.</p>
-          <a class="viz-link" href="world-bible.html">World bible →</a>
-        </div>
-      </article>
+      <!-- Misidentified PCG proof archived; genuine technical evidence required. -->
     </div>
   </div>
 </section>
 
 <section class="band astral fashion-band planetarium-mini-band">
-  <div class="section-orrery constellation-slot" data-orrery="constellation" aria-hidden="true"></div>
   <div class="inner">
-    <div class="section-head"><div><p class="eyebrow">Constellation</p><h2>Navigate from the render gallery.</h2></div><p class="human-lede">Mini armillary — same stars as the home planetarium, lighter chrome for the review path.</p></div>
+    <div class="section-head"><div><p class="eyebrow">Constellation</p><h2>Navigate from the render gallery.</h2></div><p class="human-lede">Mini armillary â€” same stars as the home planetarium, lighter chrome for the review path.</p></div>
     <div data-planetarium="mini" class="planetarium-mini-mount"></div>
   </div>
 </section>
@@ -154,7 +784,7 @@
 <section class="band paper fashion-band">
   <div class="inner">
     <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Shader proof scans</span><span class="diamond" aria-hidden="true"></span></div>
-    <div class="section-head"><div><h2>Nikki surface + stylized response plates.</h2></div><p class="human-lede">Discovered on drive under Saved/Portfolio/Renders — triplanar Nikki grid, iridescence, dream rim, water layers.</p></div>
+    <div class="section-head"><div><h2>Nikki surface + stylized response plates.</h2></div><p class="human-lede">Discovered on drive under Saved/Portfolio/Renders â€” triplanar Nikki grid, iridescence, dream rim, water layers.</p></div>
     <div class="image-grid lookbook-grid" id="shaderProofGrid" aria-live="polite"></div>
   </div>
 </section>
@@ -162,7 +792,7 @@
 <section class="band cloud fashion-band">
   <div class="inner">
     <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Sakura mood</span><span class="diamond" aria-hidden="true"></span></div>
-    <div class="section-head"><div><h2>Scene compositions from the shrine pillar.</h2></div><p class="human-lede">Scene_SakuraDream plates and surface grids — mood proof before WP hero captures land in package.json.</p></div>
+    <div class="section-head"><div><h2>Scene compositions from the shrine pillar.</h2></div><p class="human-lede">Scene_SakuraDream plates and surface grids â€” mood proof before WP hero captures land in package.json.</p></div>
     <div class="image-grid lookbook-grid" id="sakuraMoodGrid" aria-live="polite"></div>
   </div>
 </section>
@@ -172,10 +802,10 @@
     <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Melody Tokens</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="section-head">
       <div>
-        <p class="eyebrow magazine-kicker">Collectibles · musical kitbash</p>
-        <h2>Melody Tokens — clay beside glam.</h2>
+        <p class="eyebrow magazine-kicker">Collectibles Â· musical kitbash</p>
+        <h2>Melody Tokens â€” clay beside glam.</h2>
       </div>
-      <p class="human-lede">Heart / star / swirl / water family. Clay MatCaps and EEVEE ice glam for star · swirl · water are live; heart stays clay-only until a stage mesh lands.</p>
+      <p class="human-lede">Heart / star / swirl / water family. Clay MatCaps and EEVEE ice glam for star Â· swirl Â· water are live; heart stays clay-only until a stage mesh lands.</p>
     </div>
     <div class="viz-rail" aria-label="Melody Token lookbook">
       <div class="viz-rail-item">
@@ -203,7 +833,7 @@
         </a>
       </div>
     </div>
-    <p class="eyebrow magazine-kicker" style="margin-top:1.75rem">EEVEE · Jewelry ice</p>
+    <p class="eyebrow magazine-kicker" style="margin-top:1.75rem">EEVEE Â· Jewelry ice</p>
     <div class="viz-rail" aria-label="Melody Token EEVEE glam">
       <div class="viz-rail-item">
         <a class="viz-plate" href="../generated/assets/ornaments/melody_token_star_komikaze_beauty_34.png">
@@ -224,19 +854,19 @@
         </a>
       </div>
     </div>
-    <p class="viz-tech-dose" style="margin-top:1.25rem">Full clay + glam board → <a href="zbrush-breakdown.html#melody-tokens">ZBrush breakdown</a>. Stage meshes: <code>MelodyTokenStar</code> / <code>Swirl</code> / <code>Water</code> (heart clay-only until mesh lands).</p>
+    <p class="viz-tech-dose" style="margin-top:1.25rem">Full clay + glam board â†’ <a href="zbrush-breakdown.html#melody-tokens">ZBrush breakdown</a>. Stage meshes: <code>MelodyTokenStar</code> / <code>Swirl</code> / <code>Water</code> (heart clay-only until mesh lands).</p>
   </div>
 </section>
 
 <section class="band astral fashion-band" id="pairings">
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Clay ↔ EEVEE pairings</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Clay â†” EEVEE pairings</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="section-head">
       <div>
         <p class="eyebrow magazine-kicker">Process boards</p>
         <h2>Pairings live on ZBrush breakdown.</h2>
       </div>
-      <p class="human-lede">Short thumbs into the sculpt SSOT — lantern clay+glam, Vow Cross EEVEE set, Melusina MatCap beside Nikki glam.</p>
+      <p class="human-lede">Short thumbs into the sculpt SSOT â€” lantern clay+glam, Vow Cross EEVEE set, Melusina MatCap beside Nikki glam.</p>
     </div>
     <div class="viz-rail" aria-label="Sculpt pairings deep links">
       <div class="viz-rail-item">
@@ -262,17 +892,15 @@
 </section>
 
 <section class="band paper fashion-band">
-  <div class="section-orrery atelier-slot" data-orrery="atelier" aria-hidden="true"></div>
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>EEVEE · Komikaze</span><span class="diamond" aria-hidden="true"></span></div>
-    <div class="section-head"><div><h2>Desire-object NPR plates.</h2></div><p class="human-lede">Stylized cross, ornament kitbash, and Props Mini — rendered in EEVEE with Komikaze shaders for a jewel-like magical-girl finish.</p></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>EEVEE Â· Komikaze</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head"><div><h2>Desire-object NPR plates.</h2></div><p class="human-lede">Stylized cross, ornament kitbash, and Props Mini â€” rendered in EEVEE with Komikaze shaders for a jewel-like magical-girl finish.</p></div>
     <p class="body-copy" style="margin:0 0 1rem;font-size:0.85rem;opacity:0.82;">NPR look via <a href="https://superhivemarket.com/products/komikaze" target="_blank" rel="noopener noreferrer">Komikaze</a> by <a href="https://superhivemarket.com/creators/doublegum" target="_blank" rel="noopener noreferrer">DoubleGum</a> (Rahul Parihar).</p>
     <div class="image-grid lookbook-grid" id="blenderNprGrid" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="band paper fashion-band">
-  <div class="section-orrery atelier-slot" data-orrery="atelier" aria-hidden="true"></div>
   <div class="inner">
     <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span data-copy="pages.hero-renders.gallery.eyebrow">Plates</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="section-head"><div><h2 data-copy="pages.hero-renders.gallery.headline">Current selection.</h2></div><p class="human-lede" data-copy="pages.hero-renders.gallery.lede">Open any frame at full size. Newest approved captures appear first.</p></div>
@@ -282,7 +910,7 @@
 
 <section class="band astral fashion-band">
   <div class="inner">
-    <div class="section-head"><div><p class="eyebrow" data-copy="pages.hero-renders.uses.eyebrow">Where they go</p><h2 data-copy="pages.hero-renders.uses.headline">Built to travel.</h2></div><p class="human-lede" data-copy="pages.hero-renders.uses.lede">The same frames carry through the homepage, embeds, and case studies—one capture set, reused consistently.</p></div>
+    <div class="section-head"><div><p class="eyebrow" data-copy="pages.hero-renders.uses.eyebrow">Where they go</p><h2 data-copy="pages.hero-renders.uses.headline">Built to travel.</h2></div><p class="human-lede" data-copy="pages.hero-renders.uses.lede">The same frames carry through the homepage, embeds, and case studiesâ€”one capture set, reused consistently.</p></div>
     <div class="alignment-grid" id="useCards"></div>
   </div>
 </section>
@@ -290,15 +918,10 @@
 
 <footer class="footer"><div class="inner"><span data-copy="global.footer.left">Brennan Shepherd / Environment & Technical Artist</span><span>Hero renders</span></div></footer>
 </div>
-<script src="premium-cosmic-hero.js?v=20260921p1"></script>
-<script src="melodia-orrery-system.js?v=20260921p1"></script>
-<script src="melodia-planetarium.js?v=20260921p1"></script>
-<script src="melodia-cosmic-instruments.js?v=20260921p1"></script>
-<script src="melodia-magical-girl.js?v=20260921p1"></script>
-<script src="melodia-starfield.js?v=20260921p1"></script>
-<script src="melodia-dream-shaders.js?v=20260921p1"></script>
 <script src="melodia-site-nav.js?v=20260921p1"></script>
 <script src="melodia-editorial.js?v=20260921p1"></script>
 <script>MelodiaEditorial.init({ page: 'hero-renders', intake: true, heroGrid: true, blenderNprGrid: true, shaderProofGrid: 6, sakuraMoodGrid: 4, newRenderBanner: true, landscapeLoops: true });</script>
 </body>
 </html>
+
+

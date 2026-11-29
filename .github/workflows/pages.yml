@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -57,6 +58,10 @@ jobs:
           python tools/build_curated_art_derivatives.py
       - name: Validate assets (tiered)
         run: python tools/validate_assets.py
+      - name: Keep archived rejects out of active source
+        run: python tools/check_stale_render_archive.py
+      - name: Validate restored original website and bounded asset manifest
+        run: python tools/build_restored_website.py
       - name: Validate core JavaScript syntax
         run: |
           node --check wix/wix-entry-bootstrap.js
@@ -103,15 +108,35 @@ jobs:
         run: |
           python -m pip install pillow
           python tools/build_curated_art_derivatives.py
+      - name: Build original interactive portfolio release
+        run: python tools/build_restored_website.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _recruiter_release
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 12); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '[.artifacts[] | select(.expired == false)] | length' || true)
+            if [ "$count" = "1" ]; then exit 0; fi
+            echo "Waiting for unique Pages artifact metadata ($attempt/12)"
+            sleep 5
+          done
+          echo "::error::Unique Pages artifact metadata not available"
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy-wix:
     name: Publish Wix project (optional)
@@ -214,7 +239,7 @@ jobs:
               draw.text((x + 6, y + 6), name, font=font, fill=paper)
           crop_sheet.save(out / "td-mobile-center-crops.png", quality=95)
           PY
-      - name: Capture recruiter surfaces
+      - name: Capture restored interactive website and public routes
         shell: bash
         run: |
           set -euo pipefail

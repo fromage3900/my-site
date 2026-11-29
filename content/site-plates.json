@@ -436,6 +436,304 @@
       "alt": "T_DressShorewake_ScaleShimmer — Melusina dress material lookdev",
       "status": "lookdev_pending_passport",
       "evidence_note": "Re-cut of #66 on main (2026-10-10). Shorewake dress ScaleShimmer MI plate."
+    },
+    "morning.hero_pastoral": {
+      "path": "../generated/assets/unreal/hero-melusina-morning-pastoral-meadow.webp",
+      "alt": "Pastoral meadow bathed in dawn mist with gentle wildflower breezes and distant floating peaks",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Soft dawn sunlight illuminating sweeping wildflower carpet, procedural blossom drifts, and floating mountain archipelago."
+    },
+    "morning.canopy_sanctuary": {
+      "path": "../generated/assets/unreal/hero-melusina-morning-canopy-sanctuary.webp",
+      "alt": "Architectural interior view of carved wooden canopy bed framed by open garden terrace",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Intimate architectural framing capturing warm interior lacquer and cascading terrace light."
+    },
+    "morning.regalia_portrait": {
+      "path": "../generated/assets/unreal/hero-melusina-morning-regalia-portrait.webp",
+      "alt": "Hero character portrait framed by delicate stardust halos and soft pastel cel lighting",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Haute couture character lookdev featuring iridescent velvet sheen, pearlescent embroidery, and celestial stardust halo."
+    },
+    "kaleido.hero_prismatic": {
+      "path": "../generated/assets/unreal/hero-kaleido-nave-prismatic-colonnade.webp",
+      "alt": "Monumental crystal colonnade with refractive prismatic caustics and mirrored sanctuary reflections",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Cathedral nave composition featuring faceted crystal columns, celestial reflection planes, and luminous floating islands."
+    },
+    "kaleido.crystal_sanctuary": {
+      "path": "../generated/assets/unreal/hero-kaleido-nave-crystal-sanctuary.webp",
+      "alt": "Wide perspective along crystal nave axis framing celestial horizon and prismatic colonnade",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Atmospheric vista balancing solemn cathedral geometry with organic flower scatter and deep reflective sea."
+    },
+    "sakura.ink_shrine": {
+      "path": "../generated/assets/unreal/hero-sakura-dream-ink-shrine.webp",
+      "alt": "Delicate cherry blossom garden with clean calligraphic inking and soft watercolor shading",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Stylized inkline contour shading paired with soft watercolor foliage washes and floating petal motes."
+    },
+    "sakura.wide_canopy": {
+      "path": "../generated/assets/unreal/hero-sakura-dream-blossom-canopy.webp",
+      "alt": "Panoramic garden landscape capturing blooming cherry trees, curved stone bridges, and twilight mountains",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Wide landscape composition featuring dense blossom canopies, procedural petal drifts, and soft rim illumination."
+    },
+    "fallenmoon.lunar_archipelago": {
+      "path": "../generated/assets/unreal/hero-fallen-moon-lunar-archipelago.webp",
+      "alt": "Floating lunar island archipelago in deep midnight purple space with glowing crystalline pools",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Atmospheric lunar landscape featuring floating crater islands, pale celestial grass, and delicate starlight particles."
+    },
+    "fallenmoon.twilight_crater": {
+      "path": "../generated/assets/unreal/hero-fallen-moon-twilight-crater.webp",
+      "alt": "Crystalline crater terrace with reflective pools and volumetric lunar mist",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Low-angle terrace perspective highlighting mineral reflections and ethereal atmospheric haze."
+    },
+    "vfx.convergence_contact_sheet": {
+      "path": "../generated/assets/unreal/contact-sheet-ui-niagara-convergence.webp",
+      "alt": "Comprehensive six-panel lookbook contact sheet demonstrating unified UI, Slate brushes, and Niagara particle systems",
+      "status": "reviewed_environment_study",
+      "evidence_note": "Editorial audit matrix validating harmonious styling across Overworld HUD, Bow HUD, Start Menu, Cosmic Orrery, Click Sparkles, and Quill Cursor."
+    },
+    "video.systems_showcase": {
+      "path": "../public/melodia/videos/melodia-runtime-systems-showcase.mp4",
+      "webm_path": "../public/melodia/videos/melodia-runtime-systems-showcase.webm",
+      "alt": "High-definition motion showcase compiling interactive HUD, radial orrery, glassmorphic menus, and starlight particles",
+      "status": "verified_runtime_motion_capture",
+      "evidence_note": "Continuous 1080p motion showcase presenting full UI and particle runtime integration with bespoke typography and verified 16:9 margins."
+    },
+    "video.overworld_motion": {
+      "path": "../public/melodia/videos/overworld-ui-motion-verified.mp4",
+      "webm_path": "../public/melodia/videos/overworld-ui-motion-verified.webm",
+      "alt": "Direct 55-frame gameplay capture demonstrating active HUD repainting and continuous locomotion camera tracking",
+      "status": "verified_runtime_motion_capture",
+      "evidence_note": "Verified zero-freeze gameplay motion capture proving real-time slate rendering and exploration view continuity."
+    },
+    "video.niagara_sparkle_loop": {
+      "path": "../public/melodia/videos/niagara-sparkle-flipbook-loop.mp4",
+      "webm_path": "../public/melodia/videos/niagara-sparkle-flipbook-loop.webm",
+      "alt": "Seamless 64-frame particle burst motion loop demonstrating radial sparkle expansion without billboard fallbacks",
+      "status": "verified_runtime_motion_capture",
+      "evidence_note": "Continuous looping particle burst proving non-square sprite boundaries and smooth alpha falloff."
+    },
+    "video.water_globule_loop": {
+      "path": "../public/melodia/videos/niagara-water-globule-loop.mp4",
+      "webm_path": "../public/melodia/videos/niagara-water-globule-loop.webm",
+      "alt": "Seamless fluid particle cluster burst loop capturing viscous droplet surface tension and dispersion",
+      "status": "verified_runtime_motion_capture",
+      "evidence_note": "Continuous fluid motion loop capturing dynamic droplet cluster expansion and natural hydrodynamic dissipation."
+    },
+    "faraway.plate_08_capstone": {
+      "path": "../generated/assets/unreal/faraway_plate_08_capstone_master_showcase.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_08_capstone_master_showcase_thumb.webp",
+      "alt": "Faraway Mother Plate VIII — Capstone Master Showcase: Couture Megastructures and Procedural World Ecosystem",
+      "title": "Plate VIII — Capstone Master Showcase",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Comprehensive capstone review presentation uniting Cathedral V2, Heart Gate, Dressed Village, and Chladni Flora Ecology."
+    },
+    "faraway.plate_01_cop_materials": {
+      "path": "../generated/assets/unreal/faraway_plate_01_cop_and_materials.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_01_cop_and_materials_thumb.webp",
+      "alt": "Faraway Mother Plate I — Chladni Eigenmode COP Texture Foundry and 20 UE5 Material Instances",
+      "title": "Plate I — Chladni COP Foundry & Material Suite",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Acoustic eigenmode bakes, 16-bit displacement relief, and 20 live Unreal Engine 5 material instances."
+    },
+    "faraway.plate_02_couture_walk": {
+      "path": "../generated/assets/unreal/faraway_plate_02_couture_walk.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_02_couture_walk_thumb.webp",
+      "alt": "Faraway Mother Plate II — The Couture Walk: Pointed Promenade, Balustrades and Sanctuary Court",
+      "title": "Plate II — The Couture Walk",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "84m pointed promenade, 28m bridge, turned lathe balustrades, and circular sanctuary court."
+    },
+    "faraway.plate_03_village_foundations": {
+      "path": "../generated/assets/unreal/faraway_plate_03_village_foundations.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_03_village_foundations_thumb.webp",
+      "alt": "Faraway Mother Plate III — Village Foundations, Stepped Avenue Terraces, and Sloped Balustrades",
+      "title": "Plate III — Village Foundations & Stepped Terraces",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "24 residential plots, stepped collector avenues, zero seam-gap bridge approach, and 100% floor support."
+    },
+    "faraway.plate_04_village_house_family": {
+      "path": "../generated/assets/unreal/faraway_plate_04_village_house_family.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_04_village_house_family_thumb.webp",
+      "alt": "Faraway Mother Plate IV — Village House Family: Cottage, Atelier, and Greenhouse Archetypes",
+      "title": "Plate IV — Village House Family",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Three residential archetypes converging onto the shared exterior CAD decorator kit."
+    },
+    "faraway.plate_05_cathedral_v2": {
+      "path": "../generated/assets/unreal/faraway_plate_05_cathedral_v2.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_05_cathedral_v2_thumb.webp",
+      "alt": "Faraway Mother Plate V — Cathedral V2 Megastructure: 1.21M Polygons, Ribbed Nave, and Salons",
+      "title": "Plate V — Cathedral V2 Megastructure",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "1.21M visual polygons, 5-bay nave, twin western spires, 4 intimate salons, and spiral balustrades."
+    },
+    "faraway.plate_06_massive_pcg_ecology": {
+      "path": "../generated/assets/unreal/faraway_plate_06_massive_pcg_and_chladni_ecology.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_06_massive_pcg_and_chladni_ecology_thumb.webp",
+      "alt": "Faraway Mother Plate VI — Massive World PCG and Chladni Flora Ecology: 77,392 Live Instances",
+      "title": "Plate VI — Massive World PCG & Chladni Ecology",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "77,392 live instances across NearShelf meadow, sakura groves, quartz bridges, and dressed village courts."
+    },
+    "faraway.plate_07_heart_gate_horizon": {
+      "path": "../generated/assets/unreal/faraway_plate_07_heart_gate_and_world_reveal.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_07_heart_gate_and_world_reveal_thumb.webp",
+      "alt": "Faraway Mother Plate VII — The Heart Gate, Acoustic Halo Ribs, and HeroSilk Waterfall Ribbons",
+      "title": "Plate VII — The Heart Gate & Couture-Silk Horizon",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Canonical visual gate convergence, gemstone node joints, bobbin lace, and 5 cascading silk spans."
+    },
+    "faraway.hero_heart_gate": {
+      "path": "../generated/assets/unreal/faraway_hero_heart_gate.webp",
+      "thumb": "../generated/assets/unreal/faraway_hero_heart_gate_thumb.webp",
+      "alt": "Faraway Mother — Canonical Heart Gate overlooking the infinite cloud horizon",
+      "title": "The Faraway Heart Gate — Hero View",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Monumental acoustic archway cradling turned halo ribs and prismatic gemstone nodes at the basin precipice."
+    },
+    "faraway.heart_gate_approach": {
+      "path": "../generated/assets/unreal/faraway_heart_gate_approach.webp",
+      "thumb": "../generated/assets/unreal/faraway_heart_gate_approach_thumb.webp",
+      "alt": "Faraway Mother — Ascending approach to the Heart Gate portal and silk ribbons",
+      "title": "Heart Gate — Southern Cloister Approach",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Dramatic low-angle view tracing the ascending stone cloister toward the illuminated portal with bobbin lace valences."
+    },
+    "faraway.heart_gate_overview": {
+      "path": "../generated/assets/unreal/faraway_heart_gate_overview.webp",
+      "thumb": "../generated/assets/unreal/faraway_heart_gate_overview_thumb.webp",
+      "alt": "Faraway Mother — 8km basin overview revealing Heart Gate alignment and floating crystals",
+      "title": "Motherfold Basin & Horizon Bands Overview",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "High-altitude panoramic perspective revealing Gate alignment with continuous landscape and floating horizon crystals."
+    },
+    "faraway.cathedral_nave": {
+      "path": "../generated/assets/unreal/faraway_cathedral_nave.webp",
+      "thumb": "../generated/assets/unreal/faraway_cathedral_nave_thumb.webp",
+      "alt": "Faraway Mother — Cathedral V2 interior vaulted nave with gilt Chladni rose medallions and 14,000 lm fill",
+      "title": "Cathedral V2 Nave — Golden Ribbed Vaults",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Pointed-arch ribbed vaulting with Chladni acoustic floor medallions, gilded clerestory balustrades, and warm sacral illumination."
+    },
+    "faraway.village_orchard": {
+      "path": "../generated/assets/unreal/faraway_village_orchard_dressed.webp",
+      "thumb": "../generated/assets/unreal/faraway_village_orchard_dressed_thumb.webp",
+      "alt": "Faraway Mother — Artisan Village Orchard Court with reading nooks, lanterns and hedges",
+      "title": "Orchard Court — Dressed Ensembles & Gameplay Beats",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Artisan village square with reading nooks, garden benches, and lanterns snapped cleanly to stepped terrace foundations."
+    },
+    "faraway.village_overview": {
+      "path": "../generated/assets/unreal/faraway_village_avenue_dressed.webp",
+      "thumb": "../generated/assets/unreal/faraway_village_avenue_dressed_thumb.webp",
+      "alt": "Faraway Mother — Stepped village avenue with turned balustrades and cobblestones",
+      "title": "Village Main Avenue & Retaining Balustrades",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Grand cobblestone avenue connecting Orchard, Satin, and Glasshouse courts to the western cathedral approach."
+    },
+    "faraway.nearshelf_bloom": {
+      "path": "../generated/assets/unreal/faraway_nearshelf_chladni_bloom.webp",
+      "thumb": "../generated/assets/unreal/faraway_nearshelf_chladni_bloom_thumb.webp",
+      "alt": "Faraway Mother — Flowering mountain meadow following Chladni eigenmode resonance contours",
+      "title": "NearShelf Chladni Bloom & Basin Ecology",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Native procedural flora distribution following standing-wave nodal lines across continuous mountain terrain."
+    },
+    "faraway.plate_09_lookdev": {
+      "path": "../generated/assets/unreal/faraway_plate_09_infold_lookdev_convergence.webp",
+      "thumb": "../generated/assets/unreal/faraway_plate_09_infold_lookdev_convergence_thumb.webp",
+      "alt": "Faraway Mother Plate IX — Infinity Nikki Lookdev: Volumetric God Rays, Twilight Candela, and Dream Niagara Ecology",
+      "title": "Plate IX — Infinity Nikki Lookdev & Master Atmospheric Convergence",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Master atmospheric lookdev featuring Mie forward scattering god rays, 26 twilight lanterns, velvet fabric sheen, and Niagara mote ecology."
+    },
+    "faraway.hero_nikki_godrays": {
+      "path": "../generated/assets/unreal/faraway_hero_nikki_godrays.webp",
+      "thumb": "../generated/assets/unreal/faraway_hero_nikki_godrays_thumb.webp",
+      "alt": "Faraway Mother — Canonical Heart Gate bathed in volumetric god rays, iridescent waterfall silks, and twilight atmosphere",
+      "title": "The Celestial Heart Gate & Volumetric God Rays",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Mie forward scattering light shafts stream through acoustic halo ribs overlooking the infinite basin horizon."
+    },
+    "faraway.hero_village_twilight": {
+      "path": "../generated/assets/unreal/faraway_hero_village_twilight.webp",
+      "thumb": "../generated/assets/unreal/faraway_hero_village_twilight_thumb.webp",
+      "alt": "Faraway Mother — Artisan village orchard illuminated by 26 warm candela lanterns with volumetric halos and sakura petal motes",
+      "title": "Artisan Orchard Court & Twilight Illumination",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Twilight atmosphere with warm 2,700K point sources illuminating stepped terraces, cobblestones, and reading nooks."
+    },
+    "faraway.before_after_comparison": {
+      "path": "../generated/assets/unreal/faraway_before_after_comparison.webp",
+      "thumb": "../generated/assets/unreal/faraway_before_after_comparison_thumb.webp",
+      "alt": "Faraway Mother — Side-by-side comparison of flat alabaster blockout vs PBR pastel toon materials and twilight illumination",
+      "title": "Before vs After Lookdev Convergence",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Direct comparison showcasing Cathedral Nave and Village Orchard Court before and after redundant SkyLight purge, top UDS tuning, and PBR texture binding."
+    },
+    "faraway.cathedral_court": {
+      "path": "../generated/assets/unreal/faraway_cathedral_court.webp",
+      "thumb": "../generated/assets/unreal/faraway_cathedral_court_thumb.webp",
+      "alt": "Faraway Mother — Cathedral Court with cymatic flagstone, tracery arches, and garden furnishings",
+      "title": "Cathedral Court & Garden Cloister",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Gilded pointed arches enclosing tranquil stone courts with flagstone paving and floral hedges."
+    },
+    "faraway.water_balustrade": {
+      "path": "../generated/assets/unreal/faraway_water_balustrade.webp",
+      "thumb": "../generated/assets/unreal/faraway_water_balustrade_thumb.webp",
+      "alt": "Faraway Mother — Turned quatrefoil balustrade overlooking basin waters with iridescent fabric sheen",
+      "title": "Quatrefoil Water Balustrade Detail",
+      "status": "reviewed_capstone_master",
+      "evidence_note": "Close architectural lookdev on pierced quatrefoil balustrades with iridescent silk swags and water reflection."
+    },
+    "hero_renders.melodia5.house": {
+      "path": "../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600_fallback.png",
+      "alt": "House opening terrain and housing kit panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.kaleidonave": {
+      "path": "../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600_fallback.png",
+      "alt": "KaleidoNave prismatic nave panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.poitou": {
+      "path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600_fallback.png",
+      "alt": "Poitou v8 canal city panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.poitou_fletchling": {
+      "path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600_fallback.png",
+      "alt": "Poitou v8 hero Fletchling panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.sea_above": {
+      "path": "../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600_fallback.png",
+      "alt": "Sea Above inverted coast panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.faraway": {
+      "path": "../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600_fallback.png",
+      "alt": "Faraway Mother orchard ascent panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
     }
   },
   "plates": [
@@ -526,6 +824,78 @@
       "asset_path": "/melodia/turnarounds/sparkle_zone_orbit_loop.mp4",
       "aspect_ratio": "16:9",
       "curated_at": "2026-10-02T19:56:00.000000+00:00"
+    },
+    {
+      "id": "melodia5_house",
+      "slot": "hero_renders.melodia5.house",
+      "title": "House — Opening Terrain Panorama",
+      "editorial_alt": "House — Opening Terrain Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/01_house_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_kaleidonave",
+      "slot": "hero_renders.melodia5.kaleidonave",
+      "title": "KaleidoNave — Prismatic Nave Panorama",
+      "editorial_alt": "KaleidoNave — Prismatic Nave Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_poitou",
+      "slot": "hero_renders.melodia5.poitou",
+      "title": "Poitou v8 — Canal City Panorama",
+      "editorial_alt": "Poitou v8 — Canal City Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_poitou_fletchling",
+      "slot": "hero_renders.melodia5.poitou_fletchling",
+      "title": "Poitou v8 — Hero Fletchling",
+      "editorial_alt": "Poitou v8 — Hero Fletchling — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_sea_above",
+      "slot": "hero_renders.melodia5.sea_above",
+      "title": "Sea Above — Inverted Coast Panorama",
+      "editorial_alt": "Sea Above — Inverted Coast Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/04_sea_above_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_faraway",
+      "slot": "hero_renders.melodia5.faraway",
+      "title": "Faraway Mother — Orchard Ascent Panorama",
+      "editorial_alt": "Faraway Mother — Orchard Ascent Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/05_faraway_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
     }
   ]
 }
