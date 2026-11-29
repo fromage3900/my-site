@@ -1,0 +1,211 @@
+{
+  "schema": "melodia.5level_webfront_manifest.v1",
+  "script": "Scripts/prep_webfront_panoramas.py",
+  "script_version": "1.0.0",
+  "generated_at_utc": "2026-11-28T20:25:06.424715+00:00",
+  "input_root": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final",
+  "output_root": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront",
+  "budget_bytes": 450000,
+  "image_count": 6,
+  "pass": true,
+  "results": [
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/01_house_panorama_3840x1600.png",
+      "source_sha256": "6ce6b3885b5dc7dc7656c27d9fd4d635599cce60a8048744f53a04e38b672d95",
+      "level_id": "house",
+      "shot": "panorama",
+      "caption": "House opening proof-of-concept: Houdini terrain pad, modular housing kit, and UE baseline-level composition. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/01_house_panorama_3840x1600.webp",
+        "filename": "01_house_panorama_3840x1600.webp",
+        "bytes": 427356,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 40,
+          "bytes": 427356
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/01_house_panorama_3840x1600_fallback.png",
+        "filename": "01_house_panorama_3840x1600_fallback.png",
+        "bytes": 442338,
+        "ok": true,
+        "encoding": {
+          "width": 1920,
+          "height": 800,
+          "palette_colors": 32,
+          "bytes": 442338
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    },
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/02_kaleidonave_panorama_3840x1600.png",
+      "source_sha256": "b409d6c26a1564b9ebf46599f5f3a1b81bcde1f22bf0788f4f1b2e3dac4ad4b8",
+      "level_id": "kaleidonave",
+      "shot": "panorama",
+      "caption": "KaleidoNave: Houdini-foundry architectural kit, cymatic nave rhythm, and deterministic interior/exterior sightline framing. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/02_kaleidonave_panorama_3840x1600.webp",
+        "filename": "02_kaleidonave_panorama_3840x1600.webp",
+        "bytes": 297050,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 82,
+          "bytes": 297050
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/02_kaleidonave_panorama_3840x1600_fallback.png",
+        "filename": "02_kaleidonave_panorama_3840x1600_fallback.png",
+        "bytes": 373867,
+        "ok": true,
+        "encoding": {
+          "width": 1920,
+          "height": 800,
+          "palette_colors": 16,
+          "bytes": 373867
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    },
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/03_poitou_v8_panorama_3840x1600.png",
+      "source_sha256": "1c0c751696161024e32443259a9015d0d98e994376864f8d8a35570b176051b5",
+      "level_id": "poitou_v8",
+      "shot": "panorama",
+      "caption": "Poitou v8: canal-city architecture, CAD masonry and bridge modules, Chladni acoustic artifacts, and the hero Fletchling ecological beat. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/03_poitou_v8_panorama_3840x1600.webp",
+        "filename": "03_poitou_v8_panorama_3840x1600.webp",
+        "bytes": 409420,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 46,
+          "bytes": 409420
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/03_poitou_v8_panorama_3840x1600_fallback.png",
+        "filename": "03_poitou_v8_panorama_3840x1600_fallback.png",
+        "bytes": 445178,
+        "ok": true,
+        "encoding": {
+          "width": 1920,
+          "height": 800,
+          "palette_colors": 64,
+          "bytes": 445178
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    },
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/03_poitou_v8_fletchling_hero_3840x1600.png",
+      "source_sha256": "61548eb00115341f174e9801b1cf8be090ae2bc0554b9f0580d675e31c3be6e5",
+      "level_id": "poitou_v8",
+      "shot": "fletchling",
+      "caption": "Poitou v8: canal-city architecture, CAD masonry and bridge modules, Chladni acoustic artifacts, and the hero Fletchling ecological beat. Hero Fletchling close-range composition. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/03_poitou_v8_fletchling_hero_3840x1600.webp",
+        "filename": "03_poitou_v8_fletchling_hero_3840x1600.webp",
+        "bytes": 368404,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 82,
+          "bytes": 368404
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/03_poitou_v8_fletchling_hero_3840x1600_fallback.png",
+        "filename": "03_poitou_v8_fletchling_hero_3840x1600_fallback.png",
+        "bytes": 437776,
+        "ok": true,
+        "encoding": {
+          "width": 2560,
+          "height": 1067,
+          "palette_colors": 32,
+          "bytes": 437776
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    },
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/04_sea_above_panorama_3840x1600.png",
+      "source_sha256": "c473c23c3e4d4d0979c6285bd0656b071260c9ab43d97c9c4155bb4b0521bd51",
+      "level_id": "sea_above",
+      "shot": "panorama",
+      "caption": "Sea Above prototype: inverted coastal monolith, floating-island material language, and wide calibrated sky-sea panorama. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/04_sea_above_panorama_3840x1600.webp",
+        "filename": "04_sea_above_panorama_3840x1600.webp",
+        "bytes": 100218,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 82,
+          "bytes": 100218
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/04_sea_above_panorama_3840x1600_fallback.png",
+        "filename": "04_sea_above_panorama_3840x1600_fallback.png",
+        "bytes": 414328,
+        "ok": true,
+        "encoding": {
+          "width": 3200,
+          "height": 1333,
+          "palette_colors": 24,
+          "bytes": 414328
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    },
+    {
+      "source": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/05_faraway_panorama_3840x1600.png",
+      "source_sha256": "424f136d07ee8a71ca49a632754f367a63985ea95237fab350f3e569f21bac4b",
+      "level_id": "faraway",
+      "shot": "panorama",
+      "caption": "Faraway Mother blockout: Houdini Chladni couture terrain, landmark HDAs, orchard ascent framing, and large-scale Niagara ecology. Houdini 22 procedural worldbuilding and build123d/CAD-derived architecture; captured in Unreal Engine 5.8; architectural materials use the 8-band trim UV schema; ambient environmental motion uses Niagara Ecology 2.0.",
+      "webp": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/05_faraway_panorama_3840x1600.webp",
+        "filename": "05_faraway_panorama_3840x1600.webp",
+        "bytes": 340198,
+        "ok": true,
+        "encoding": {
+          "width": 3840,
+          "height": 1600,
+          "quality": 76,
+          "bytes": 340198
+        }
+      },
+      "png_fallback": {
+        "path": "X:/EnvironmentPortfolio/BS_GodFile/Saved/Panoramas/20261128_152057_final/webfront/05_faraway_panorama_3840x1600_fallback.png",
+        "filename": "05_faraway_panorama_3840x1600_fallback.png",
+        "bytes": 432417,
+        "ok": true,
+        "encoding": {
+          "width": 1920,
+          "height": 800,
+          "palette_colors": 48,
+          "bytes": 432417
+        }
+      },
+      "budget_bytes": 450000,
+      "pass": true
+    }
+  ]
+}
