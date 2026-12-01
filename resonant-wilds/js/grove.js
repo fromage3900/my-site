@@ -63,14 +63,14 @@ async function sceneTemplate() {
 }
 // Flatten the original showroom's per-object transforms into geometry in
 // asset-local space and merge by material to prevent 533 individual draw calls.
-function buildParts(root, spec) {
+export function buildParts(root, spec, mode = groveMaterialMode) {
   root.updateWorldMatrix(true, true);
   const inverse = root.matrixWorld.clone().invert(), groups = new Map();
   root.traverse(obj => {
     if (!obj.isMesh || !obj.geometry?.attributes?.position) return;
     if (Array.isArray(obj.material)) throw new Error(root.name + ': multi-material primitives unsupported');
     const mat = inverse.clone().multiply(obj.matrixWorld);
-    const authored = groveMaterialMode !== 'classic';
+    const authored = mode !== 'classic';
     // Static scatter only; reject unsupported deformation or mirrored transforms
     // rather than silently baking incorrect tangent frames or triangle winding.
     if (authored && (obj.isSkinnedMesh || obj.isInstancedMesh ||
@@ -84,8 +84,8 @@ function buildParts(root, spec) {
     if (!geo.attributes.normal) geo.computeVertexNormals();
     // BufferGeometryUtils requires compatible attribute layouts; distinct
     // material objects with identical names must not be accidentally merged.
-    const layout = Object.entries(geo.attributes).sort(([a], [b]) => a.localeCompare(b))
-      .map(([name, a]) => [name, a.itemSize, a.normalized, a.array.constructor.name, a.gpuType].join(':')).join('|');
+    const layout = authored ? Object.entries(geo.attributes).sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, a]) => [name, a.itemSize, a.normalized, a.array.constructor.name, a.gpuType].join(':')).join('|') : '';
     const key = authored ? (obj.material?.uuid || 'unnamed') + '|' + layout
       : obj.material?.name || 'unnamed';
     geo.applyMatrix4(mat);
@@ -112,7 +112,7 @@ function buildParts(root, spec) {
     geo.computeBoundingSphere();
     return {
       geo,
-      mat: groveMaterial(source),
+      mat: groveMaterial(source, mode),
       m: new THREE.Matrix4(),
     };
   });
