@@ -632,6 +632,48 @@
       "title": "Quatrefoil Water Balustrade Detail",
       "status": "reviewed_capstone_master",
       "evidence_note": "Close architectural lookdev on pierced quatrefoil balustrades with iridescent silk swags and water reflection."
+    },
+    "hero_renders.melodia5.house": {
+      "path": "../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/01_house_panorama_3840x1600_fallback.png",
+      "alt": "House opening terrain and housing kit panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.kaleidonave": {
+      "path": "../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600_fallback.png",
+      "alt": "KaleidoNave prismatic nave panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.poitou": {
+      "path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600_fallback.png",
+      "alt": "Poitou v8 canal city panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.poitou_fletchling": {
+      "path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600_fallback.png",
+      "alt": "Poitou v8 hero Fletchling panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.sea_above": {
+      "path": "../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/04_sea_above_panorama_3840x1600_fallback.png",
+      "alt": "Sea Above inverted coast panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
+    },
+    "hero_renders.melodia5.faraway": {
+      "path": "../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600.webp",
+      "fallback_path": "../generated/assets/melodia-5level-panoramas/05_faraway_panorama_3840x1600_fallback.png",
+      "alt": "Faraway Mother orchard ascent panorama — deterministic UE 5.8 panoramic capture",
+      "status": "pending_capture_review",
+      "evidence_note": "Review-branch slot reserved for the deterministic five-level capture pipeline. Do not promote publicly until the local UE capture, webfront byte-budget manifest, and pixel review are complete."
     }
   },
   "plates": [
@@ -722,6 +764,78 @@
       "asset_path": "/melodia/turnarounds/sparkle_zone_orbit_loop.mp4",
       "aspect_ratio": "16:9",
       "curated_at": "2026-10-02T19:56:00.000000+00:00"
+    },
+    {
+      "id": "melodia5_house",
+      "slot": "hero_renders.melodia5.house",
+      "title": "House — Opening Terrain Panorama",
+      "editorial_alt": "House — Opening Terrain Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/01_house_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_kaleidonave",
+      "slot": "hero_renders.melodia5.kaleidonave",
+      "title": "KaleidoNave — Prismatic Nave Panorama",
+      "editorial_alt": "KaleidoNave — Prismatic Nave Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/02_kaleidonave_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_poitou",
+      "slot": "hero_renders.melodia5.poitou",
+      "title": "Poitou v8 — Canal City Panorama",
+      "editorial_alt": "Poitou v8 — Canal City Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/03_poitou_v8_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_poitou_fletchling",
+      "slot": "hero_renders.melodia5.poitou_fletchling",
+      "title": "Poitou v8 — Hero Fletchling",
+      "editorial_alt": "Poitou v8 — Hero Fletchling — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/03_poitou_v8_fletchling_hero_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_sea_above",
+      "slot": "hero_renders.melodia5.sea_above",
+      "title": "Sea Above — Inverted Coast Panorama",
+      "editorial_alt": "Sea Above — Inverted Coast Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/04_sea_above_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
+    },
+    {
+      "id": "melodia5_faraway",
+      "slot": "hero_renders.melodia5.faraway",
+      "title": "Faraway Mother — Orchard Ascent Panorama",
+      "editorial_alt": "Faraway Mother — Orchard Ascent Panorama — Houdini, build123d, and UE 5.8 panoramic render",
+      "editorial_note": "Pending local deterministic capture and pixel review; reserved for the review branch only.",
+      "caption": "Houdini 22 procedural worldbuilding + build123d/CAD architecture + UE 5.8 capture + 8-band trim UV schema + Niagara Ecology 2.0.",
+      "asset_path": "/melodia-5level-panoramas/05_faraway_panorama_3840x1600.webp",
+      "aspect_ratio": "12:5",
+      "curated_at": "2026-11-28T00:00:00+00:00",
+      "status": "pending_capture_review"
     }
   ]
 }
