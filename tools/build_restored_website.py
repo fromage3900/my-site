@@ -23,6 +23,7 @@ PAGES = (
     "index.html",
     "curated-art.html",
     "world-bible.html",
+    "december-convergence.html",
     "hero-renders.html",
     "shader-breakdowns.html",
     "pipeline.html",
@@ -347,6 +348,8 @@ def main() -> None:
         "wix/celestial-brush-sitewide.js", "wix/celestial-brush-overlay-engine.js",
         "wix/melodia-starfield.js", "wix/melodia-dream-shaders.js",
         "wix/melodia-living-worlds.js", "wix/melodia-3d-viewport.js",
+        "wix/december-convergence.html",
+        "generated/assets/december-convergence/december-convergence-social.webp",
         "wix/portfolio-moodboard.html", "wix/melusina-photo-studio.html",
         "wix/assets/figma/nv-rose-satin.svg", "melodia/folio/index.html",
     )
