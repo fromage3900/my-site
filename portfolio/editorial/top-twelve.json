@@ -1,0 +1,102 @@
+{
+  "schema": "december-top-twelve/v1",
+  "strategy": "Five major environment worlds each receive one wide establishing/panoramic anchor. The remaining seven slots balance creature/character identity, material detail, procedural proof and honest integration evidence. Resonant Blooms remains a supplemental case study rather than a primary world in the Top 12.",
+  "items": [
+    {
+      "order": 1,
+      "slot": "world-panorama",
+      "collection": "Sea Above — Harmonic Meadows",
+      "asset_id": "seaabove-harmonic-meadows-panorama",
+      "editorial_role": "Primary world panorama",
+      "rationale": "The flagship wide establishing shot: continuous meadow, water-filled sky, architecture and creature scale in one readable composition."
+    },
+    {
+      "order": 2,
+      "slot": "world-panorama",
+      "collection": "Melusina's House",
+      "asset_id": "house-exterior-hero",
+      "editorial_role": "Primary world panorama",
+      "rationale": "The clearest house establishing shot: autumn-lavender architecture, garden foreground and ornamental silhouette without fragmenting the composition."
+    },
+    {
+      "order": 3,
+      "slot": "world-panorama",
+      "collection": "Poitou",
+      "asset_id": "poitou-canal-sunset",
+      "editorial_role": "Primary world panorama",
+      "rationale": "The strongest regional panorama: canal, bridge, sunset silhouette and repeated architectural language communicate Poitou as a place rather than a single building."
+    },
+    {
+      "order": 4,
+      "slot": "world-panorama",
+      "collection": "Faraway Mother",
+      "asset_id": "faraway-heartgate-clouds",
+      "editorial_role": "Primary world panorama",
+      "rationale": "The most memorable Faraway Mother wide shot: textile-like terrain, cloud volume and the Heart Gate as a clear ornamental landmark."
+    },
+    {
+      "order": 5,
+      "slot": "world-panorama",
+      "collection": "KaleidoNave",
+      "asset_id": "kaleido-sky-cathedral",
+      "editorial_role": "Primary world panorama",
+      "rationale": "The strongest KaleidoNave establishing image: floating cathedral, prismatic structure and Bifröst-like crossing in a complete fantasy composition."
+    },
+    {
+      "order": 6,
+      "slot": "creature-anchor",
+      "collection": "Mr Beluga",
+      "asset_id": "beluga-winter-hero",
+      "editorial_role": "Creature hero",
+      "rationale": "The most readable celestial creature presentation: winter crown, rider relationship, silhouette and seasonal decorative identity."
+    },
+    {
+      "order": 7,
+      "slot": "character-anchor",
+      "collection": "Melusina",
+      "asset_id": "melusina-riverbed-terrace",
+      "editorial_role": "Character/environment hero",
+      "rationale": "The best recent character-in-world plate: couture, hair, illustrated colour and River Sanctuary context, explicitly retained as WIP lookdev."
+    },
+    {
+      "order": 8,
+      "slot": "material-detail",
+      "collection": "Sea Above — Harmonic Meadows",
+      "asset_id": "seaabove-meadow-macro",
+      "editorial_role": "Material detail",
+      "rationale": "Close-range evidence for pearlescent grass, flower colonies and the meadow material system that the wide panorama establishes."
+    },
+    {
+      "order": 9,
+      "slot": "architectural-detail",
+      "collection": "Melusina's House",
+      "asset_id": "house-prismatic-arch",
+      "editorial_role": "Architectural detail",
+      "rationale": "A compact ornamental detail plate connecting stained glass, prismatic colour, casing design and the house’s couture architecture."
+    },
+    {
+      "order": 10,
+      "slot": "procedural-proof",
+      "collection": "Poitou",
+      "asset_id": "poitou-seed-variants",
+      "editorial_role": "Procedural proof",
+      "rationale": "Four seed variants make the reusable-system argument quickly: related regional DNA, meaningfully different settlement results."
+    },
+    {
+      "order": 11,
+      "slot": "technical-proof",
+      "collection": "Technical Art Research",
+      "asset_id": "tech-experimental-hdas",
+      "editorial_role": "Technical systems proof",
+      "rationale": "A single readable ensemble demonstrating the procedural architecture research family without relying on abstract node graphs."
+    },
+    {
+      "order": 12,
+      "slot": "integration-proof",
+      "collection": "Mr Beluga",
+      "asset_id": "beluga-mounted-flight",
+      "editorial_role": "Integration proof",
+      "rationale": "Included as honest in-engine evidence for the mounted Beluga relationship; placed last because it is proof, not a beauty claim."
+    }
+  ]
+}

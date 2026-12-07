@@ -24,6 +24,7 @@ PAGES = (
     "curated-art.html",
     "world-bible.html",
     "december-convergence.html",
+    "december-top-twelve.html",
     "december-sea-above.html",
     "december-melusinas-house.html",
     "december-poitou.html",
