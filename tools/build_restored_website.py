@@ -23,6 +23,20 @@ PAGES = (
     "index.html",
     "curated-art.html",
     "world-bible.html",
+    "december-convergence.html",
+    "december-top-twelve.html",
+    "december-sea-above.html",
+    "december-melusinas-house.html",
+    "december-poitou.html",
+    "december-mr-beluga.html",
+    "december-faraway-mother.html",
+    "december-kaleidonave.html",
+    "december-melusina.html",
+    "december-technical-art.html",
+    "december-resonant-blooms.html",
+    "december-render-archive.html",
+    "capstone-paul-neale.html",
+    "capstone-bryce-hallett.html",
     "hero-renders.html",
     "shader-breakdowns.html",
     "pipeline.html",
@@ -316,6 +330,14 @@ def main() -> None:
                 if f.is_file() and f.suffix.lower() in GENERATED_SUFFIXES:
                     put(f)
 
+    # Public capstone/archive metadata and human-readable archive indexes.
+    for directory_name in ("portfolio/archive", "portfolio/editorial"):
+        directory = ROOT / directory_name
+        if directory.exists():
+            for f in directory.rglob("*"):
+                if f.is_file() and f.suffix.lower() in {".json", ".md"}:
+                    put(f)
+
     # Runtime data feeds used by melodia-editorial.js (never internal dashboard JSON).
     for name in (
         "content/site-copy.json", "content/site-plates.json",
@@ -347,6 +369,8 @@ def main() -> None:
         "wix/celestial-brush-sitewide.js", "wix/celestial-brush-overlay-engine.js",
         "wix/melodia-starfield.js", "wix/melodia-dream-shaders.js",
         "wix/melodia-living-worlds.js", "wix/melodia-3d-viewport.js",
+        "wix/december-convergence.html",
+        "generated/assets/december-convergence/december-convergence-social.webp",
         "wix/portfolio-moodboard.html", "wix/melusina-photo-studio.html",
         "wix/assets/figma/nv-rose-satin.svg", "melodia/folio/index.html",
     )

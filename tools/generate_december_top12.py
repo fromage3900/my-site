@@ -1,0 +1,35 @@
+import json,html,importlib.util
+from pathlib import Path
+S=Path(__file__).resolve().parents[1]; W=S/'wix'
+spec=importlib.util.spec_from_file_location('decgen',S/'tools/generate_december_portfolio_pages.py')
+g=importlib.util.module_from_spec(spec); spec.loader.exec_module(g)
+M=json.loads((S/'portfolio/archive/manifest.json').read_text(encoding='utf-8'))['assets']; by={r['id']:r for r in M}
+TOP=[
+('world-panorama','Sea Above — Harmonic Meadows','seaabove-harmonic-meadows-panorama','Primary world panorama','The flagship wide establishing shot: continuous meadow, water-filled sky, architecture and creature scale in one readable composition.'),
+('world-panorama',"Melusina's House",'house-exterior-hero','Primary world panorama','The clearest house establishing shot: autumn-lavender architecture, garden foreground and ornamental silhouette without fragmenting the composition.'),
+('world-panorama','Poitou','poitou-canal-sunset','Primary world panorama','The strongest regional panorama: canal, bridge, sunset silhouette and repeated architectural language communicate Poitou as a place rather than a single building.'),
+('world-panorama','Faraway Mother','faraway-heartgate-clouds','Primary world panorama','The most memorable Faraway Mother wide shot: textile-like terrain, cloud volume and the Heart Gate as a clear ornamental landmark.'),
+('world-panorama','KaleidoNave','kaleido-sky-cathedral','Primary world panorama','The strongest KaleidoNave establishing image: floating cathedral, prismatic structure and Bifröst-like crossing in a complete fantasy composition.'),
+('creature-anchor','Mr Beluga','beluga-winter-hero','Creature hero','The most readable celestial creature presentation: winter crown, rider relationship, silhouette and seasonal decorative identity.'),
+('character-anchor','Melusina','melusina-riverbed-terrace','Character/environment hero','The best recent character-in-world plate: couture, hair, illustrated colour and River Sanctuary context, explicitly retained as WIP lookdev.'),
+('material-detail','Sea Above — Harmonic Meadows','seaabove-meadow-macro','Material detail','Close-range evidence for pearlescent grass, flower colonies and the meadow material system that the wide panorama establishes.'),
+('architectural-detail',"Melusina's House",'house-prismatic-arch','Architectural detail','A compact ornamental detail plate connecting stained glass, prismatic colour, casing design and the house’s couture architecture.'),
+('procedural-proof','Poitou','poitou-seed-variants','Procedural proof','Four seed variants make the reusable-system argument quickly: related regional DNA, meaningfully different settlement results.'),
+('technical-proof','Technical Art Research','tech-experimental-hdas','Technical systems proof','A single readable ensemble demonstrating the procedural architecture research family without relying on abstract node graphs.'),
+('integration-proof','Mr Beluga','beluga-mounted-flight','Integration proof','Included as honest in-engine evidence for the mounted Beluga relationship; placed last because it is proof, not a beauty claim.')]
+def write_json():
+ data={'schema':'december-top-twelve/v1','strategy':'Five major environment worlds each receive one wide establishing/panoramic anchor. The remaining seven slots balance creature/character identity, material detail, procedural proof and honest integration evidence. Resonant Blooms remains a supplemental case study rather than a primary world in the Top 12.','items':[{'order':i+1,'slot':slot,'collection':coll,'asset_id':aid,'editorial_role':role,'rationale':why} for i,(slot,coll,aid,role,why) in enumerate(TOP)]}
+ p=S/'portfolio/editorial/top-twelve.json'; p.write_text(json.dumps(data,indent=2,ensure_ascii=False),encoding='utf-8')
+def card(r,n,slot,why,wide=False):
+ cls='topwide' if wide else ''
+ return f'<article class="topcard {cls}"><div class="num">{n:02d}</div>{g.img(r)}<div class="txt"><div class="meta">{g.esc(slot)} · {g.esc(r["artwork_classification"])}</div><h2>{g.esc(r["title"])}</h2><p class="caption">{g.esc(why)}</p><p class="small">{g.esc(r["development_status"])}</p></div></article>'
+def write_page():
+ write_json(); rows=[]
+ for i,(slot,coll,aid,role,why) in enumerate(TOP,1): rows.append((i,slot,coll,by[aid],role,why))
+ world=''.join(card(r,n,role,why,True) for n,slot,coll,r,role,why in rows if slot=='world-panorama')
+ rest=''.join(card(r,n,role,why,False) for n,slot,coll,r,role,why in rows if slot!='world-panorama')
+ extra='<style>.topcard{position:relative;background:#191522;border:1px solid #3a3048;border-radius:20px;overflow:hidden}.topcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.topcard .txt{padding:18px}.topcard h2{margin:.1em 0 .35em}.num{position:absolute;z-index:2;margin:12px;padding:6px 10px;border-radius:999px;background:#100d18dd;color:#c7a86d;border:1px solid #69543c;font-weight:700}.worldgrid{display:grid;grid-template-columns:1fr;gap:26px;margin:28px auto 50px}.supportgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:28px auto 70px}.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:24px 0}.rule div{border:1px solid #4a3d5d;border-radius:14px;padding:13px;background:#171320;color:#d9d0c7}.rule strong{color:#f4d79b;display:block;margin-bottom:4px}</style>'
+ out=g.head('December Top Twelve').replace('</head>',extra+'</head>')+'''<section class="hero"><div class="wrap"><div class="eyebrow">Final editorial distillation</div><h1>December Top Twelve</h1><p class="dek">A recruiter-first distillation of the December convergence: one wide establishing shot for each major world, then only the character, creature, material, procedural and integration evidence needed to understand the work.</p><div class="rule"><div><strong>5</strong>world panorama anchors</div><div><strong>2</strong>creature / character anchors</div><div><strong>2</strong>material / architectural details</div><div><strong>2</strong>procedural / technical proofs</div><div><strong>1</strong>honest integration proof</div></div><div class="nav"><a href="december-convergence.html">Convergence hub</a><a href="december-render-archive.html">Complete archive</a><a href="../portfolio/editorial/top-twelve.json">Editorial JSON</a></div></div></section><section class="wrap"><div class="note"><strong>Editorial rule:</strong> each world gets exactly one panoramic anchor. Variants, contact sheets, integration captures and process evidence stay in the collection case studies instead of diluting this first-pass portfolio sequence.</div></section><main class="wrap worldgrid">'''+world+'''</main><section class="wrap"><div class="eyebrow">Supporting evidence</div><h2>Character, detail, systems and implementation</h2></section><main class="wrap supportgrid">'''+rest+'</main>'+g.foot()
+ (W/'december-top-twelve.html').write_text(out,encoding='utf-8')
+def main(): write_page(); print('wrote december-top-twelve.html and portfolio/editorial/top-twelve.json')
+if __name__=='__main__': main()
