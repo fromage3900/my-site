@@ -24,6 +24,18 @@ PAGES = (
     "curated-art.html",
     "world-bible.html",
     "december-convergence.html",
+    "december-sea-above.html",
+    "december-melusinas-house.html",
+    "december-poitou.html",
+    "december-mr-beluga.html",
+    "december-faraway-mother.html",
+    "december-kaleidonave.html",
+    "december-melusina.html",
+    "december-technical-art.html",
+    "december-resonant-blooms.html",
+    "december-render-archive.html",
+    "capstone-paul-neale.html",
+    "capstone-bryce-hallett.html",
     "hero-renders.html",
     "shader-breakdowns.html",
     "pipeline.html",
@@ -315,6 +327,14 @@ def main() -> None:
         if directory.exists():
             for f in directory.rglob("*"):
                 if f.is_file() and f.suffix.lower() in GENERATED_SUFFIXES:
+                    put(f)
+
+    # Public capstone/archive metadata and human-readable archive indexes.
+    for directory_name in ("portfolio/archive", "portfolio/editorial"):
+        directory = ROOT / directory_name
+        if directory.exists():
+            for f in directory.rglob("*"):
+                if f.is_file() and f.suffix.lower() in {".json", ".md"}:
                     put(f)
 
     # Runtime data feeds used by melodia-editorial.js (never internal dashboard JSON).
