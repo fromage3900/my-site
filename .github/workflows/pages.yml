@@ -110,6 +110,12 @@ jobs:
           python tools/build_curated_art_derivatives.py
       - name: Build original interactive portfolio release
         run: python tools/build_restored_website.py
+      - name: Stage Melodia Godot 4.7.2 WebAssembly build (if present)
+        run: |
+          if [ -d "melodia-godot" ]; then
+            mkdir -p _recruiter_release/melodia-godot
+            cp -R melodia-godot/. _recruiter_release/melodia-godot/
+            fi      
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
