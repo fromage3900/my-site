@@ -340,3 +340,122 @@
 .melodia-shell[data-effects*="starfield"] .stack-card {
   z-index: 1;
 }
+/* ── Melodia 5.3 Toon Transparent-Alpha Floating Web Ornaments (2026-12-11) ── */
+.melodia-ornament-stage {
+  position: relative;
+}
+.melodia-alpha-ornament {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  width: clamp(92px, 11vw, 156px);
+  height: auto;
+  opacity: 0.90;
+  filter: drop-shadow(0 12px 24px rgba(10, 6, 24, 0.45));
+  will-change: transform;
+  animation: melodia-ornament-float 7.5s ease-in-out infinite;
+}
+
+.melodia-alpha-ornament--tr {
+  top: clamp(14px, 2.5vw, 34px);
+  right: clamp(14px, 3vw, 44px);
+}
+
+.melodia-alpha-ornament--tl {
+  top: clamp(14px, 2.5vw, 34px);
+  left: clamp(14px, 3vw, 44px);
+  animation-delay: -2.6s;
+}
+
+@keyframes melodia-ornament-float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-9px) rotate(1.8deg); }
+}
+
+.melodia-alpha-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 1.5rem;
+}
+
+.melodia-alpha-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.35rem 1.1rem 1.2rem;
+  border: 1px solid rgba(218, 178, 153, 0.26);
+  background: radial-gradient(circle at 50% 38%, rgba(72, 46, 108, 0.34), rgba(18, 12, 32, 0.82));
+  color: #fff1f4;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.melodia-alpha-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 201, 146, 0.72);
+}
+
+.melodia-alpha-card img {
+  width: min(210px, 78%);
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(8, 4, 20, 0.55));
+  transition: transform 0.4s ease;
+}
+
+.melodia-alpha-card:hover img {
+  transform: scale(1.06) translateY(-4px);
+}
+
+.melodia-alpha-card small {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e6c992;
+}
+
+.melodia-alpha-card strong {
+  margin-top: 0.25rem;
+  font: 400 1.25rem/1.2 "Times New Roman", Times, Georgia, serif;
+}
+
+.melodia-alpha-card span {
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  color: #d9c5d5;
+  line-height: 1.4;
+}
+
+.melodia-loop-feature {
+  margin-top: 1.6rem;
+  border: 1px solid rgba(218, 178, 153, 0.35);
+  background: #120d22;
+  overflow: hidden;
+}
+
+.melodia-loop-feature video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .melodia-alpha-ornament { width: 78px; opacity: 0.78; }
+  .melodia-alpha-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .melodia-alpha-ornament { display: none; }
+  .melodia-alpha-gallery { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melodia-alpha-ornament { animation: none !important; }
+  .melodia-alpha-card, .melodia-alpha-card img { transition: none !important; }
+}
