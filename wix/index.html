@@ -74,18 +74,24 @@ html[data-page="index"] .shell-nav .brand-short{display:none!important}@media(ma
 <link rel="stylesheet" href="melodia-hero-scene.css?v=20261113a" />
 <link rel="preload" as="image" href="../generated/assets/unreal/faraway_hero_heart_gate.webp" fetchpriority="high" />
 <style id="folio-home-entry-clarity">
-/* Recruiter first path: one primary CTA, one quiet contact link, three secondary routes. */
-html[data-page="index"] .folio-first-step{align-items:center!important;column-gap:1.25rem!important;row-gap:.6rem!important}
+/* Put both recruiter actions within reach without competing with selected work. */
+html[data-page="index"] .folio-first-step{align-items:center!important;column-gap:.85rem!important;row-gap:.6rem!important}
 html[data-page="index"] .folio-secondary-link{
-  display:inline-flex;align-items:center;min-height:46px;
-  color:var(--folio-pearl,#fff1f4)!important;
-  -webkit-text-fill-color:var(--folio-pearl,#fff1f4)!important;
-  font:400 .95rem/1.35 "Times New Roman",Times,Georgia,serif;
-  text-decoration:underline;text-decoration-color:var(--folio-rose-deep,#d093b4);
-  text-underline-offset:.35em;text-decoration-thickness:1px;
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;
+  padding:.6rem 1rem;border:1px solid var(--folio-rose-deep,var(--primitive-sakura-500));
+  border-radius:.45rem;background:var(--primitive-dusk-900);
+  color:var(--folio-pearl,var(--primitive-paper-50))!important;
+  -webkit-text-fill-color:var(--folio-pearl,var(--primitive-paper-50))!important;
+  font:700 .94rem/1.35 var(--font-home-ui);text-decoration:none;
 }
-html[data-page="index"] .folio-secondary-link:hover,
-html[data-page="index"] .folio-secondary-link:focus-visible{text-decoration-thickness:2px}
+html[data-page="index"] .folio-secondary-link:hover{background:var(--primitive-plum-700);text-decoration:underline;text-underline-offset:.18em}
+html[data-page="index"] .folio-secondary-link:focus-visible{
+  outline:2px solid var(--folio-pearl,var(--primitive-paper-50));outline-offset:3px;
+}
+/* The desktop artwork offset must not pull the mobile image over the actions. */
+@media(max-width:1080px) and (prefers-reduced-motion:reduce){
+  html[data-page="index"] .melodia-shell .hero.recruiter-static-hero .folio-hero-art{transform:none!important}
+}
 html[data-page="index"] .home-foyer-grid .home-foyer-card,
 html[data-page="index"] .home-foyer-grid .home-foyer-card.is-primary{
   grid-column:span 4!important;min-height:clamp(250px,25vw,350px)!important;
@@ -213,15 +219,15 @@ html[data-page="index"] .folio-original-art-path span{color:var(--folio-rose,#e9
   </div>
   <div class="hero-copy-layer">
     <div class="hero-inner">
-      <p class="kicker magazine-kicker">Environment &amp; Technical Artist <span aria-hidden="true">✦</span> Toronto</p>
+      <p class="kicker magazine-kicker">Technical Artist <span aria-hidden="true">✦</span> Toronto</p>
       <h1 id="hero-title">Brennan Shepherd</h1>
       <p class="folio-tagline">I build worlds that feel like songs.</p>
-      <p class="lede">Stylized environments, sculpted architecture, and procedural worldbuilding in Unreal Engine and Houdini.</p>
+      <p class="lede">I make the tools behind stylized worlds: procedural architecture, camera-aware foliage, and real-time shaders.</p>
       <div class="hero-actions folio-first-step">
         <a class="button primary button-premium-primary" href="#selected-work">View selected work</a>
-        <a class="folio-secondary-link" href="resume.html">Résumé &amp; contact</a>
+        <a class="folio-secondary-link" href="resume.html">View résumé</a>
       </div>
-      <p class="folio-proofline">Worldbuilding · Materials · Procedural Art</p>
+      <p class="folio-proofline">Unreal Engine 5 · Houdini · HLSL · Python</p>
     </div>
   </div>
   <figure class="folio-hero-art">
