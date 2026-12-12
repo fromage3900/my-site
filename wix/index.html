@@ -117,7 +117,78 @@ html[data-page="index"] .folio-original-art-path span{color:var(--folio-rose,#e9
 
 <style id="recent-studies-style">
 #recent-studies{padding-block:clamp(48px,7vw,90px)}.recent-study-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.recent-study{display:flex;flex-direction:column;border:1px solid rgba(218,178,153,.28);background:rgba(22,15,36,.65);color:#fff1f4;text-decoration:none;min-width:0}.recent-study img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#141021;display:block}.recent-study>span{display:grid;gap:.5rem;padding:1.1rem}.recent-study small{font-size:.72rem;color:#e6c992;text-transform:uppercase;letter-spacing:.08em}.recent-study strong{font:400 clamp(1.3rem,2.4vw,1.9rem)/1.15 "Times New Roman",serif}.recent-study>span>span{color:#d9c5d5;line-height:1.4}.recent-study:hover,.recent-study:focus-visible{border-color:#e6c992}@media(max-width:760px){.recent-study-grid{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="worlds-in-resonance.css?v=20261128"/></head>
+</style><link rel="stylesheet" href="worlds-in-resonance.css?v=20261128"/>
+<style id="selected-work-style">
+#selected-work{scroll-margin-top:5rem;padding-block:clamp(2.5rem,6vw,5.6rem);color:#fff3f6;background:radial-gradient(ellipse at 25% 3%,#35223f 0%,#1c1429 42%,#140e21 95%);border-block:1px solid #654760}
+#selected-work .sw-wrap{width:min(1216px,calc(100% - 2.25rem));margin-inline:auto}
+#selected-work .sw-head{display:grid;grid-template-columns:1fr minmax(19rem,26rem);gap:1.2rem;align-items:end;margin-bottom:clamp(1.35rem,3vw,2.4rem)}
+#selected-work .sw-eyebrow,#selected-work .sw-label{margin:0;color:#edb7d1;font:600 .875rem/1.35 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#selected-work h2,#selected-work h3{color:#fff3f6;font-family:"Times New Roman",Times,Georgia,serif;line-height:1.02;font-weight:400;letter-spacing:-.025em}
+#selected-work h2{font-size:clamp(2.6rem,6vw,5.2rem);margin:.45rem 0 0}
+#selected-work h3{font-size:clamp(1.9rem,3vw,2.75rem);margin:.33rem 0 .62rem}
+#selected-work .sw-head>p{font:400 1.12rem/1.55 "Times New Roman",Times,Georgia,serif;color:#e9dbe7;margin:0 0 .22rem}
+#selected-work .sw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:start}
+#selected-work .sw-card{min-width:0;border:1px solid #76586f;border-radius:12px;overflow:hidden;background:#21172e;box-shadow:0 .7rem 1.5rem #09061345}
+#selected-work .sw-card:first-child{border-color:#c18aa8}
+#selected-work figure{margin:0;background:#17101e}
+#selected-work .sw-card>figure{aspect-ratio:1.67;overflow:hidden} #selected-work .sw-shot{display:block;width:100%;height:100%;object-fit:contain;background:#17101e}
+#selected-work .sw-card:first-child .sw-shot{object-fit:cover;object-position:center 56%}
+#selected-work .sw-copy{padding:clamp(.9rem,2vw,1.35rem)}
+#selected-work .sw-description{margin:0;color:#f1e5ef;font:400 1.04rem/1.5 system-ui,sans-serif;min-height:4.7em}
+#selected-work details{margin:.9rem 0 0;border-top:1px solid #61475d;color:#f2d8e7;font:400 1rem/1.55 "Times New Roman",Times,Georgia,serif}
+#selected-work summary{cursor:pointer;padding:.67rem 0 0;min-height:42px;text-decoration:underline;text-underline-offset:.21em;text-decoration-color:#d59dbb}
+#selected-work summary:focus-visible{outline:2px solid #f9c9e1;outline-offset:3px}
+#selected-work details p{margin:.2rem 0 .8rem}
+#selected-work details figure{margin:0 0 .6rem}
+#selected-work details img{display:block;width:100%;height:auto}
+@media (max-width:900px) and (min-width:701px){#selected-work .sw-wrap{width:calc(100% - 1.5rem)}#selected-work .sw-grid{gap:.65rem}}
+@media (max-width:700px){#selected-work{padding-block:2.2rem}#selected-work .sw-head,#selected-work .sw-grid{grid-template-columns:1fr}#selected-work .sw-description{min-height:0;font-size:1rem}#selected-work .sw-wrap{width:calc(100% - 2rem)}#selected-work .sw-head{gap:.65rem}#selected-work .sw-card>figure{aspect-ratio:1.8}}
+</style>
+<style id="selected-work-foil-test">
+/* Reuse the site foil; keep global decoration behind the Selected Work artwork. */
+#selected-work { position:relative; isolation:isolate; z-index:3; }
+@property --sw-foil-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 135deg;
+}
+@keyframes sw-foil-pass {
+  from { --sw-foil-angle: 105deg; }
+  to { --sw-foil-angle: 210deg; }
+}
+#selected-work .sw-card.iri-foil-border::after,
+#selected-work .sw-card.iri-foil-border:hover::after {
+  inset: 0;
+  padding: 1.5px;
+  z-index: 2;
+  opacity: 0;
+  animation: none;
+  filter: none;
+  --film-angle: var(--sw-foil-angle, 135deg);
+  transition: opacity .2s ease;
+}
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  @media (hover: hover) and (pointer: fine) {
+    #selected-work .sw-card.iri-foil-border:hover { border-color: transparent; }
+    #selected-work .sw-card.iri-foil-border:hover::after {
+      opacity: .78;
+      animation: sw-foil-pass 1.1s ease-out both;
+    }
+  }
+  #selected-work .sw-card.iri-foil-border:has(:focus-visible) { border-color: transparent; }
+  #selected-work .sw-card.iri-foil-border:has(:focus-visible)::after {
+    opacity: .7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #selected-work .sw-card.iri-foil-border::after,
+    #selected-work .sw-card.iri-foil-border:hover::after {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+</style>
+</head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <div class="melodia-shell astral-mode" data-mg="off" data-hero="editorial" data-visual="portfolio" data-theme="dark" data-effects="none" data-nav-cta="curated-art.html" data-nav-cta-label="Selected Art">
@@ -147,7 +218,7 @@ html[data-page="index"] .folio-original-art-path span{color:var(--folio-rose,#e9
       <p class="folio-tagline">I build worlds that feel like songs.</p>
       <p class="lede">Stylized environments, sculpted architecture, and procedural worldbuilding in Unreal Engine and Houdini.</p>
       <div class="hero-actions folio-first-step">
-        <a class="button primary button-premium-primary" href="curated-art.html">View selected work</a>
+        <a class="button primary button-premium-primary" href="#selected-work">View selected work</a>
         <a class="folio-secondary-link" href="resume.html">Résumé &amp; contact</a>
       </div>
       <p class="folio-proofline">Worldbuilding · Materials · Procedural Art</p>
@@ -167,6 +238,41 @@ html[data-page="index"] .folio-original-art-path span{color:var(--folio-rose,#e9
 </section>
 
 <div class="folio-ornament-rule" aria-hidden="true"><span class="folio-ornament-rule__star">✦</span></div>
+
+<!-- Selected Work | December portfolio curation -->
+<section id="selected-work" aria-labelledby="selected-work-title">
+  <div class="sw-wrap">
+    <header class="sw-head">
+      <div><p class="sw-eyebrow">Technical art portfolio</p><h2 id="selected-work-title">Selected Work</h2></div>
+      <p>Three projects in environment look development, procedural tools, and getting authored worlds into Unreal.</p>
+    </header>
+    <div class="sw-grid">
+      <article class="sw-card iri-foil-border">
+        <figure><img class="sw-shot" src="assets/selected-work-20261211/sea-above-shore.webp" width="1600" height="900" alt="A stone arch overlooks lavender and green foliage along the shore of Sea Above in Unreal Engine" loading="lazy" decoding="async" /></figure>
+        <div class="sw-copy"><p class="sw-label">Unreal Engine · Materials &amp; HLSL</p><h3>Sea Above</h3>
+          <p class="sw-description">Painterly terrain and foliage for a coastal Unreal environment. The grass and terrain color have to read from the path and from the air.</p>
+          <details><summary>See the foliage comparison</summary><p>Matched in-engine views show the difference in grass coverage and how the terrain reads under the same framing.</p>
+          <figure><img src="assets/selected-work-20261211/sea-above-grass-comparison.webp" width="1480" height="997" alt="Matched before-and-after Unreal views of the Sea Above grass pass" loading="lazy" decoding="async" /></figure></details>
+        </div>
+      </article>
+      <article class="sw-card">
+        <figure><img class="sw-shot" src="assets/selected-work-20261211/resonant-blooms-growth.webp" width="1460" height="625" alt="Three stages of the same pink Cadence Peony, from bud to full bloom" loading="lazy" decoding="async" /></figure>
+        <div class="sw-copy"><p class="sw-label">Blender · Geometry Nodes</p><h3>Resonant Blooms</h3>
+          <p class="sw-description">A procedural plant toolkit with a growth control that takes the same flower from bud to full bloom.</p>
+          <details><summary>How the tool works</summary><p>These three Cadence Peony stages come from one node setup. The growth control can be animated or set directly when dressing an environment.</p></details>
+        </div>
+      </article>
+      <article class="sw-card">
+        <figure><img class="sw-shot" src="assets/selected-work-20261211/cosmic-reaver-v15.webp" width="1920" height="803" alt="A modular arena of brass rings, broken arches and suspended ornaments against a dark backdrop" loading="lazy" decoding="async" /></figure>
+        <div class="sw-copy"><p class="sw-label">Modular environments · Unreal Engine</p><h3>Cosmic Reaver</h3>
+          <p class="sw-description">An armillary-inspired arena assembled from 21 modular meshes, with 58 authored placements brought into Unreal.</p>
+          <details><summary>See the Unreal assembly</summary><p>The first image is the authored layout; below is the visual pass in Unreal. This capture does not show combat or traversal.</p>
+          <figure><img src="assets/selected-work-20261211/cosmic-reaver-unreal.webp" width="1920" height="804" alt="Cosmic Reaver modular arena staged in Unreal Engine" loading="lazy" decoding="async" /></figure></details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="portfolio-foyer" class="band astral home-foyer-band" data-surface="void" aria-labelledby="foyer-title">
   <div class="inner">
