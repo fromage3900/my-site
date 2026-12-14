@@ -142,7 +142,7 @@ jobs:
             <iframe src="/melodia-hero-embed.html" title="Melodia Endless Sky Cathedral (Godot 4.7.2 WebAssembly)" loading="lazy" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen style="width:100%;aspect-ratio:16/9;min-height:420px;border:0;border-radius:18px;display:block;background:#070512;"></iframe>
           </section>
           """
-          for rel in ["_recruiter_release/wix/index.html", "_recruiter_release/index.html"]:
+          for rel, embed_src in [("_recruiter_release/wix/index.html", "../melodia-hero-embed.html"), ("_recruiter_release/index.html", "./melodia-hero-embed.html")]:
               p = Path(rel)
               if not p.exists():
                   continue
@@ -154,9 +154,10 @@ jobs:
                   close_pos = html.find("</section>", hero_pos)
                   if close_pos != -1:
                       idx = close_pos + len("</section>")
-                      html = html[:idx] + embed_block + html[idx:]
+                      block = embed_block.replace("/melodia-hero-embed.html", embed_src)
+                      html = html[:idx] + block + html[idx:]
                       p.write_text(html, encoding="utf-8")
-                      print(f"Injected live Arcane Cathedral hero showcase into {rel}")
+                      print(f"Injected live Arcane Cathedral hero showcase ({embed_src}) into {rel}")
           PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
