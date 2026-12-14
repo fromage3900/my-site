@@ -120,10 +120,10 @@ jobs:
           else
             mkdir -p /tmp/melodia_arcane
             IDS=(
-              "1sHGb9ZK1Fj31DvEC6VDqeF22ju0ZbgJf"
-              "1Q-Hk2ln0hgAQMqH4ZktemFA2yX95VVic"
-              "1WOK1MY9BuNiRnlz-SlDdpktIyA_oRKzx"
-              "1lylXyXooREyozbMmd0hiAPSEDZFNgMlS"
+              "1laft1hcp4bJPSMHOKkYn5WtjM5NtDlGG"
+              "1z2YOmbCCxB1cQNcgIOGblIa2oCX-MBhc"
+              "1dbMx8q-ornbw-WI0Qh3s1sWBJcIDQF_Y"
+              "1GgG8V47BpgJeVs7KVdCrZGgRJm0od0Mw"
             )
             idx=0
             for fid in "${IDS[@]}"; do
@@ -132,7 +132,7 @@ jobs:
               idx=$((idx + 1))
             done
             cat /tmp/melodia_arcane/part0* > /tmp/melodia_arcane/arcane_v2.zip
-            echo "1dabea6e432a60b62e0cafbe8b9c3226fb6e1c29eca7b2ac5042fbdd244cf7e3  /tmp/melodia_arcane/arcane_v2.zip" | sha256sum -c -
+            echo "68660c118ecfad3a93ae2a6d478ce5faa99eac47bc81c6caa817de8fb4e446e2  /tmp/melodia_arcane/arcane_v2.zip" | sha256sum -c -
             unzip -o -q /tmp/melodia_arcane/arcane_v2.zip "melodia-godot/*" "melodia-hero-embed.html" "hero_poster.webp" -d _recruiter_release
           fi
           python - <<'PY'
