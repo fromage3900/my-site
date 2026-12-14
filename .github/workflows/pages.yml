@@ -110,6 +110,54 @@ jobs:
           python tools/build_curated_art_derivatives.py
       - name: Build original interactive portfolio release
         run: python tools/build_restored_website.py
+      - name: Stage Melodia Godot 4.7.2 Arcane Cathedral (Cloud CDN) & Front-Page Showcase
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -d "melodia-godot" ]; then
+            mkdir -p _recruiter_release/melodia-godot
+            cp -R melodia-godot/. _recruiter_release/melodia-godot/
+          else
+            mkdir -p /tmp/melodia_arcane
+            IDS=(
+              "1sHGb9ZK1Fj31DvEC6VDqeF22ju0ZbgJf"
+              "1Q-Hk2ln0hgAQMqH4ZktemFA2yX95VVic"
+              "1WOK1MY9BuNiRnlz-SlDdpktIyA_oRKzx"
+              "1lylXyXooREyozbMmd0hiAPSEDZFNgMlS"
+            )
+            idx=0
+            for fid in "${IDS[@]}"; do
+              out="/tmp/melodia_arcane/part0${idx}"
+              curl -fsSL "https://drive.usercontent.google.com/download?id=${fid}&export=download&confirm=t" -o "$out"
+              idx=$((idx + 1))
+            done
+            cat /tmp/melodia_arcane/part0* > /tmp/melodia_arcane/arcane_v2.zip
+            echo "1dabea6e432a60b62e0cafbe8b9c3226fb6e1c29eca7b2ac5042fbdd244cf7e3  /tmp/melodia_arcane/arcane_v2.zip" | sha256sum -c -
+            unzip -o -q /tmp/melodia_arcane/arcane_v2.zip "melodia-godot/*" "melodia-hero-embed.html" "hero_poster.webp" -d _recruiter_release
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          embed_block = """
+          <section id="melodia-cathedral-live" aria-label="Melodia Endless Sky Cathedral Playable Showcase" style="max-width:1180px;margin:28px auto 36px;padding:0 16px;">
+            <iframe src="/melodia-hero-embed.html" title="Melodia Endless Sky Cathedral (Godot 4.7.2 WebAssembly)" loading="lazy" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen style="width:100%;aspect-ratio:16/9;min-height:420px;border:0;border-radius:18px;display:block;background:#070512;"></iframe>
+          </section>
+          """
+          for rel in ["_recruiter_release/wix/index.html", "_recruiter_release/index.html"]:
+              p = Path(rel)
+              if not p.exists():
+                  continue
+              html = p.read_text(encoding="utf-8", errors="ignore")
+              if 'id="melodia-cathedral-live"' in html:
+                  continue
+              if "recruiter-static-hero" in html and "</section>" in html:
+                  hero_pos = html.find("recruiter-static-hero")
+                  close_pos = html.find("</section>", hero_pos)
+                  if close_pos != -1:
+                      idx = close_pos + len("</section>")
+                      html = html[:idx] + embed_block + html[idx:]
+                      p.write_text(html, encoding="utf-8")
+                      print(f"Injected live Arcane Cathedral hero showcase into {rel}")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
