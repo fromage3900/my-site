@@ -137,6 +137,35 @@ jobs:
           fi
           python - <<'PY'
           from pathlib import Path
+          wrapper = Path("_recruiter_release/melodia-hero-embed.html")
+          wrapper_html = wrapper.read_text(encoding="utf-8")
+          if 'id="arcane-short-landscape"' not in wrapper_html:
+              assert "</head>" in wrapper_html, "Missing Arcane wrapper head"
+              wrapper_html = wrapper_html.replace("</head>", """
+          <style id="arcane-short-landscape">
+          @media (orientation: landscape) and (max-height: 500px) {
+            body:has(.stage.is-playing) { height: 100dvh; min-height: 0; padding: 6px; }
+            .hero-shell:has(.stage.is-playing) {
+              display: flex; flex-direction: column; height: 100%; min-height: 0;
+            }
+            .stage.is-playing { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+            .is-playing + .live-bar { flex-shrink: 0; padding: 6px 10px; }
+          }
+          </style>
+          </head>""", 1)
+              wrapper.write_text(wrapper_html, encoding="utf-8")
+
+          outer_layout = """
+          <style id="arcane-short-landscape-outer">
+          @media (orientation: landscape) and (max-height: 500px) {
+            #melodia-cathedral-live > iframe {
+              height: calc(100svh - 24px);
+              min-height: 0 !important;
+              aspect-ratio: auto !important;
+            }
+          }
+          </style>
+          """
           embed_block = """
           <section id="melodia-cathedral-live" aria-label="Melodia Endless Sky Cathedral Playable Showcase" style="max-width:1180px;margin:28px auto 36px;padding:0 16px;">
             <iframe src="/melodia-hero-embed.html" title="Melodia Endless Sky Cathedral (Godot 4.7.2 WebAssembly)" loading="lazy" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen style="width:100%;aspect-ratio:16/9;min-height:420px;border:0;border-radius:18px;display:block;background:#070512;"></iframe>
@@ -147,6 +176,9 @@ jobs:
               if not p.exists():
                   continue
               html = p.read_text(encoding="utf-8", errors="ignore")
+              if 'id="arcane-short-landscape-outer"' not in html and "</head>" in html:
+                  html = html.replace("</head>", outer_layout + "</head>", 1)
+                  p.write_text(html, encoding="utf-8")
               if 'id="melodia-cathedral-live"' in html:
                   continue
               if "recruiter-static-hero" in html and "</section>" in html:
