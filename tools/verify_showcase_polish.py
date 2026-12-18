@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WIX = ROOT / "wix"
-PAGES_BASE = "https://www.fromageart.xyz"
+PAGES_BASE = "https://fromage3900.github.io/my-site"
 PUBLIC_HOME = "https://www.fromageart.xyz/"
 MANIFEST = json.loads((WIX / "public-routes.json").read_text(encoding="utf-8"))
 

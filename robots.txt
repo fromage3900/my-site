@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.fromageart.xyz/sitemap.xml
+Sitemap: https://fromage3900.github.io/my-site/sitemap.xml
