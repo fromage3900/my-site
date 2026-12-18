@@ -20,8 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WIX = ROOT / "wix"
-PAGES_BASE = "https://www.fromageart.xyz"
-PUBLIC_HOME = "https://www.fromageart.xyz/"
+PAGES_BASE = "https://fromage3900.github.io/my-site"
+PUBLIC_HOME = "https://fromage3900.github.io/my-site/"
 MANIFEST = json.loads((WIX / "public-routes.json").read_text(encoding="utf-8"))
 
 CANONICAL = [str(x) for x in MANIFEST.get("canonical", [])]
