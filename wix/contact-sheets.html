@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-page="contact-sheets">
+<html lang="en" data-page="contact-sheets" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="melodia-build" content="20260921p1" />
-<link rel="canonical" href="https://www.fromageart.xyz/wix/contact-sheets.html" />
+<link rel="canonical" href="https://fromage3900.github.io/my-site/wix/contact-sheets.html" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https: http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:;" />
 <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>Architectural Contact Sheets | Brennan Shepherd</title>
-<meta name="description" content="Multi-angle orthographic, isometric clay wireframes, Copernicus texture networks, and live staging contact sheets for Faraway Mother's ten handcrafted procedural world-building architectures." />
+<title>Magical-Girl Editorial Contact Sheets &amp; True Ortho Atlas | Brennan Shepherd</title>
+<meta name="description" content="Eight haute-couture magical-girl editorial contact sheets, real-world GIS elevation maps, Houdini 22 Solaris &amp; Karma XPU renders, and true USD orthographic plans by Technical Artist Brennan Shepherd." />
+<link rel="stylesheet" href="melodia-tokens.css?v=20261127">
 <link rel="stylesheet" href="melodia-luxury-type.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-editorial.css?v=20260921p1">
 <link rel="stylesheet" href="melodia-fashion-editorial.css?v=20260921p1">
@@ -17,10 +18,26 @@
 <link rel="stylesheet" href="enhanced-cosmic-hero-premium.css?v=20260921p1">
 
 <style>
-/* Editorial Lookbook Contact Sheets System */
+/* Editorial Lookbook Contact Sheets System — Dark Astral Velvet Theme */
+html[data-page="contact-sheets"],
+html[data-page="contact-sheets"] body,
+html[data-page="contact-sheets"] .melodia-shell,
+html[data-page="contact-sheets"] .cs-hero-section {
+  background: radial-gradient(circle at 78% 6%, rgba(244, 180, 202, 0.13), transparent 36%),
+              radial-gradient(circle at 14% 62%, rgba(164, 140, 240, 0.11), transparent 40%),
+              #0c0819 !important;
+  color: #fff8ee !important;
+}
 .cs-hero-section {
-  padding-top: clamp(80px, 12vw, 140px);
-  padding-bottom: clamp(32px, 5vw, 64px);
+  padding-top: clamp(96px, 11vw, 132px);
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+html[data-page="contact-sheets"] .editorial-rule {
+  color: #d8b872 !important;
+}
+html[data-page="contact-sheets"] .eyebrow,
+html[data-page="contact-sheets"] .magazine-kicker {
+  color: #f4b4ca !important;
 }
 .cs-header-wrap {
   display: grid;
@@ -301,23 +318,164 @@
   background: rgba(255, 255, 255, 0.25);
   transform: rotate(90deg);
 }
+
+/* 2026 Magical-Girl Editorial Folio Showcase */
+.mg-cta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.45rem;
+}
+.mg-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+.mg-cta-btn.is-gold {
+  background: linear-gradient(135deg, rgba(216, 184, 114, 0.24), rgba(244, 180, 202, 0.2));
+  border: 1px solid #d8b872;
+  color: #fff8ee;
+  box-shadow: 0 0 22px rgba(216, 184, 114, 0.22);
+}
+.mg-cta-btn.is-gold:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(216, 184, 114, 0.36), rgba(244, 180, 202, 0.3));
+  box-shadow: 0 8px 28px rgba(216, 184, 114, 0.34);
+}
+.mg-cta-btn.is-ghost {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(200, 182, 255, 0.35);
+  color: #e9e4ff;
+}
+.mg-cta-btn.is-ghost:hover {
+  transform: translateY(-2px);
+  border-color: #f4b4ca;
+  color: #fff8ee;
+}
+.mg-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+@media (max-width: 960px) {
+  .mg-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.mg-folio-card {
+  background: linear-gradient(180deg, rgba(24, 18, 42, 0.92), rgba(12, 10, 26, 0.96));
+  border: 1px solid rgba(216, 184, 114, 0.32);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.mg-folio-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(244, 180, 202, 0.72);
+  box-shadow: 0 24px 52px rgba(10, 6, 28, 0.75), 0 0 26px rgba(216, 184, 114, 0.16);
+}
+.mg-folio-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  background: #0d0a1c;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.mg-folio-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mg-folio-card:hover .mg-folio-media img {
+  transform: scale(1.025);
+}
+.mg-folio-body {
+  padding: 1.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+.mg-folio-kicker {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4b4ca;
+  margin: 0;
+}
+.mg-folio-body h3 {
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #fff8ee;
+  margin: 0;
+}
+.mg-folio-body p.caption {
+  font-family: var(--font-lede, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  line-height: 1.48;
+  color: rgba(226, 224, 242, 0.84);
+  margin: 0;
+}
+.mg-folio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(216, 184, 114, 0.16);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+}
+.mg-folio-actions button,
+.mg-folio-actions a {
+  background: none;
+  border: 1px solid rgba(216, 184, 114, 0.36);
+  border-radius: 999px;
+  padding: 0.36rem 0.9rem;
+  color: #d8b872;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mg-folio-actions button:hover,
+.mg-folio-actions a:hover {
+  background: rgba(216, 184, 114, 0.18);
+  color: #fff8ee;
+  border-color: #f4b4ca;
+}
 </style>
 </head>
 <body>
 
-<div class="page-wrap">
-<header class="header">
-  <div class="inner nav-inner">
-    <a href="index.html" class="logo">Brennan Shepherd</a>
-    <nav class="nav" aria-label="Main Navigation">
-      <a href="index.html">Home</a>
-      <a href="hero-renders.html">Renders</a>
-      <a href="contact-sheets.html" class="active">Contact Sheets</a>
-      <a href="shader-breakdowns.html">Shaders</a>
-      <a href="recruiter-one-sheet.html">One-Sheet</a>
-      <a href="resume.html">Resume</a>
-    </nav>
-  </div>
+<div class="melodia-shell astral-mode" data-mg="soft" data-hero="cosmic" data-visual="lookbook" data-theme="dark" data-nav-cta="threejs-ta-showcase.html" data-nav-cta-label="3D TA Lab">
+<header class="shell-nav constellation-nav" aria-label="Melodia navigation">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MELODIA</a>
+  <nav class="nav-links" aria-label="Sections"></nav>
+  <a class="nav-cta button-premium" href="threejs-ta-showcase.html">3D TA Lab</a>
 </header>
 
 <main class="main" id="mainContent">
@@ -325,23 +483,192 @@
 <!-- Section: Hero & Rationale -->
 <section class="band cs-hero-section">
   <div class="inner">
-    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Procedural Lookbook Collection</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Haute-Couture Technical Art Lookbook</span><span class="diamond" aria-hidden="true"></span></div>
     <div class="cs-header-wrap">
-      <p class="eyebrow magazine-kicker">Faraway Mother · World-Building Suite</p>
-      <h1>Haute-Couture Architectural Contact Sheets</h1>
+      <p class="eyebrow magazine-kicker">Melodia · Houdini 22 Solaris · Karma XPU &amp; Real-World GIS</p>
+      <h1>Magical-Girl Editorial Contact Sheets &amp; True Ortho Atlas</h1>
       <p class="lede">
-        Ten handcrafted procedural structures engineered to close out the tensile landscape across WeaveRidge, LaceCanopy, FrillValley, and ResonantSeamWay. Fully synthesized with pure-mathematics Copernicus texture networks, Nanite clusters, and HoYoverse/Infinity Nikki atmospheric convergence.
+        Eight bespoke artbook folios uniting real French IGN and Faroese Copernicus elevation data, Karma XPU look development, true USD orthographic plans and sections, procedural snow-village architecture, and iridescent couture cloth macros. Click any sheet to inspect at full resolution.
       </p>
+      <div class="mg-cta-strip">
+        <a class="mg-cta-btn is-gold" href="threejs-ta-showcase.html">✦ Launch 4-Scene Three.js TA Lab</a>
+        <a class="mg-cta-btn is-ghost" href="hero-renders.html">Browse 36 Karma XPU Plates →</a>
+        <a class="mg-cta-btn is-ghost" href="recruiter-one-sheet.html">60s Recruiter One-Sheet →</a>
+      </div>
     </div>
 
     <!-- Suite View Switcher Tabs -->
     <div class="cs-view-tabs" role="tablist" aria-label="Suite Presentation Views">
-      <button class="cs-view-tab active" data-section="all-sections">Full Suite Lookbook</button>
+      <button class="cs-view-tab active" data-section="section-editorial-2026">✦ Magical-Girl Editorial Folios (8)</button>
+      <button class="cs-view-tab" data-section="all-sections">All Suites</button>
       <button class="cs-view-tab" data-section="section-level">Level Placement &amp; Staging</button>
       <button class="cs-view-tab" data-section="section-cop">Copernicus Texture Foundry</button>
-      <button class="cs-view-tab" data-section="section-shading">Infold Shading Matrix</button>
+      <button class="cs-view-tab" data-section="section-shading">Shading Matrix</button>
       <button class="cs-view-tab" data-section="section-systems">Systems Benchmark</button>
       <button class="cs-view-tab" data-section="section-projections">Architectural Wireframes</button>
+    </div>
+
+    <!-- SECTION 0: 2026 Magical-Girl Karma XPU & True Ortho Editorial Folios -->
+    <div class="cs-suite-section" id="section-editorial-2026">
+      <!-- Master Folio 00: Five Realms Lookbook -->
+      <div class="cs-master-banner" style="border-color: rgba(216, 184, 114, 0.55);">
+        <div class="cs-master-media" style="aspect-ratio: 5 / 3; max-height: none;" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_00_FiveWorld_Karma_Lookbook.webp')">
+          <img src="contact-sheets/editorial-2026/MG_Sheet_00_FiveWorld_Karma_Lookbook.webp" alt="Folio 00 — The Five Realms of Melodia Magical-Girl Karma XPU Lookbook" loading="eager" />
+        </div>
+        <div class="cs-master-details">
+          <div>
+            <p class="mg-folio-kicker" style="margin-bottom: 0.35rem;">Folio 00 · Master Lookbook Spread</p>
+            <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:0 0 0.35rem;color:#fff8ee;">The Five Realms of Melodia — Chants de Lumière</h2>
+            <p style="margin:0;color:rgba(226,232,240,0.78);font-size:0.92rem;">Six flagship Houdini 22 Solaris &amp; Karma XPU frames spanning Vendée coastal cliffs, the floating Ardèche Sky Cathedral, Marais Poitevin canals, Faroese Sørvágsvatn sea cliffs, the Mercantour Heart Gate, and Shorewake Wintertide Star Plaza.</p>
+          </div>
+          <div style="display:flex;gap:1.25rem;flex-wrap:wrap;align-items:center;">
+            <div class="cs-meta-item"><span class="cs-meta-key">Renderer</span><span class="cs-meta-val">Karma XPU OIDN</span></div>
+            <div class="cs-meta-item"><span class="cs-meta-key">Resolution</span><span class="cs-meta-val">2400 × 1440 px</span></div>
+            <button type="button" class="mg-cta-btn is-gold" style="cursor:pointer;" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_00_FiveWorld_Karma_Lookbook.webp')">Inspect Full Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Master Folio 00B: GIS & True Orthographic Atlas -->
+      <div class="cs-master-banner" style="border-color: rgba(146, 218, 232, 0.5);">
+        <div class="cs-master-media" style="aspect-ratio: 5 / 3; max-height: none;" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_00B_GIS_And_TrueOrtho_Atlas.webp')">
+          <img src="contact-sheets/editorial-2026/MG_Sheet_00B_GIS_And_TrueOrtho_Atlas.webp" alt="Folio 00B — Cartography of Dreams: 20-Plate Real-World GIS DEM and Solaris True Orthographic Atlas" loading="eager" />
+        </div>
+        <div class="cs-master-details">
+          <div>
+            <p class="mg-folio-kicker" style="color:#92dae8;margin-bottom: 0.35rem;">Folio 00B · Real-World GIS &amp; Metric Proof (20 Plates)</p>
+            <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:0 0 0.35rem;color:#fff8ee;">Cartography of Dreams — True Orthographic Atlas</h2>
+            <p style="margin:0;color:rgba(226,232,240,0.78);font-size:0.92rem;">Side-by-side verification of real-world IGN 1 m / 10 m and Copernicus GLO-30 heightfields paired with exact USD orthographic plans, cutaway floorplans, and longitudinal sections across all five worlds.</p>
+          </div>
+          <div style="display:flex;gap:0.85rem;flex-wrap:wrap;align-items:center;">
+            <a class="mg-cta-btn is-gold" href="threejs-ta-showcase.html?scene=gis-atlas">✦ Explore Live 3D DEMs</a>
+            <button type="button" class="mg-cta-btn is-ghost" style="cursor:pointer;" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_00B_GIS_And_TrueOrtho_Atlas.webp')">Inspect 20-Plate Atlas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Editorial Folios 01–06 -->
+      <div class="mg-editorial-grid">
+        <!-- Folio 01 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_01_SeasidePavilion_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_01_SeasidePavilion_Editorial.webp" alt="Folio 01 — Melusina's Seaside Pavilion Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker">Folio 01 · Act I · Pointe du Payré, Vendée</p>
+            <h3>Melusina's Seaside Pavilion — Aube sur la Pointe du Payré</h3>
+            <p class="caption">Rose-lavender coastal dawn over Jurassic limestone bluffs: fluted scallop portico, gilded twin-rotunda salon, sculpted maritime pines, and a 36 m cutaway orthographic floorplan.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">GIS Datum</span><span class="cs-meta-val">IGN 10 m (-1.65 to +19.25 m)</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Craft Proof</span><span class="cs-meta-val">Manifold PolyBevel &amp; Cutaway</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_01_SeasidePavilion_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=gis-atlas">Inspect Vendée 3D DEM →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Folio 02 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_02_KaleidoNave_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_02_KaleidoNave_Editorial.webp" alt="Folio 02 — The Prismatic Sky Cathedral Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker" style="color:#c8b6ff;">Folio 02 · Act II · Ardèche Gorge — Pont d'Arc</p>
+            <h3>The Prismatic Sky Cathedral — Cathédrale des Nuages</h3>
+            <p class="caption">Crystal-rooted Gothic nave hovering above a 22-puff OpenVDB twilight cloud sea, linked to a 707 m canyon bridge, 177.5 m brass filigree scaffold, and beveled Escher inversion octagon.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">GIS Datum</span><span class="cs-meta-val">IGN Canyon DEM (68–432 m)</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Craft Proof</span><span class="cs-meta-val">OpenVDB Mist &amp; 820 m Section</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_02_KaleidoNave_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=sky-orrery">Launch Sky Orrery 3D →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Folio 03 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_03_PoitouMarais_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_03_PoitouMarais_Editorial.webp" alt="Folio 03 — Canals of the Marais Poitevin Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker" style="color:#d8b872;">Folio 03 · Act III · Maillezais, Marais Poitevin</p>
+            <h3>Canals of the Marais Poitevin — Venise Verte au Crépuscule</h3>
+            <p class="caption">Seed-driven waterfront town woven onto real 1 m IGN elevation &amp; canal hydrology: projecting limestone bridge voussoirs, forged musical ferronnerie, bellflower lamps, and ruined Romanesque abbey bays.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">GIS Datum</span><span class="cs-meta-val">IGN 1 m RGE ALTI + BD TOPO</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Craft Proof</span><span class="cs-meta-val">Ferronnerie Kernel &amp; Ortho</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_03_PoitouMarais_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=gis-atlas">Inspect Maillezais DEM →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Folio 04 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_04_SeaAbove_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_04_SeaAbove_Editorial.webp" alt="Folio 04 — The Lake Suspended Above the Sea Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker" style="color:#92dae8;">Folio 04 · Act IV · Sørvágsvatn, Faroe Islands</p>
+            <h3>The Lake Suspended Above the Sea — Mirage de l'Atlantique</h3>
+            <p class="caption">Copernicus GLO-30 Faroese cliffs driven by a Chladni × Slope × Vista urbanism solver, juxtaposing daylight coastal illusion with the campaign's violet-obsidian chromatic horizon shift.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">GIS Datum</span><span class="cs-meta-val">Copernicus GLO-30 (0–652 m)</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Craft Proof</span><span class="cs-meta-val">Harmonic Site Solver &amp; Mood</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_04_SeaAbove_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=sky-orrery">Test Grief Horizon Slider →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Folio 05 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_05_Faraway_Wintertide_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_05_Faraway_Wintertide_Editorial.webp" alt="Folio 05 — Pleated Silk Peaks and Solstice Village Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker" style="color:#c8b6ff;">Folio 05 · Act V · Vallée des Merveilles &amp; Wintertide</p>
+            <h3>Pleated Silk Peaks &amp; Solstice Village — Mère Lointaine</h3>
+            <p class="caption">Five-stop alpine ascent across Chladni (3,5) pleated silk mountains anchored by our gold-standard 128 m watertight Shorewake Wintertide village, forged arch bridges, and glowing star cobbles.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">Procedural System</span><span class="cs-meta-val">29-Param Hamlet + Chladni (3,5)</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Material Suite</span><span class="cs-meta-val">10-Family Copernicus 2K PBR</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_05_Faraway_Wintertide_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=chladni-silk">Play Live Chladni Silk 3D →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Folio 06 -->
+        <article class="mg-folio-card">
+          <div class="mg-folio-media" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_06_Couture_Shaders_Copernicus_Editorial.webp')">
+            <img src="contact-sheets/editorial-2026/MG_Sheet_06_Couture_Shaders_Copernicus_Editorial.webp" alt="Folio 06 — Iridescent Couture and Cosmic Parallax Editorial Contact Sheet" loading="lazy" />
+          </div>
+          <div class="mg-folio-body">
+            <p class="mg-folio-kicker">Folio 06 · Atelier Lookdev · Couture &amp; GPU Shaders</p>
+            <h3>Iridescent Couture &amp; Cosmic Parallax — Matières de Rêve</h3>
+            <p class="caption">Melusina Sovereign Gown cloth lookdev paired with GPU Copernicus synthesis: physical 3D geodesic Chladni embroidery, 4-layer optical nebula parallax, faceted dispersion gems, and Kuwahara-Worley timber.</p>
+            <div class="cs-meta-table">
+              <div class="cs-meta-item"><span class="cs-meta-key">Cloth Pipeline</span><span class="cs-meta-val">8-Family Weaves &amp; UV0 Stitch</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Shader Craft</span><span class="cs-meta-val">4-Layer MaterialX Parallax</span></div>
+            </div>
+            <div class="mg-folio-actions">
+              <button type="button" onclick="openLightbox('contact-sheets/editorial-2026/MG_Sheet_06_Couture_Shaders_Copernicus_Editorial.webp')">Full-Res Lightbox</button>
+              <a href="threejs-ta-showcase.html?scene=couture-shader">Inspect Couture GLSL 3D →</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
 
     <!-- SECTION 1: Level Placement & Staging -->
@@ -532,7 +859,7 @@
             <div class="cs-meta-table">
               <div class="cs-meta-item"><span class="cs-meta-key">Metric Span</span><span class="cs-meta-val">7.7 × 13.0 × 7.7 m</span></div>
               <div class="cs-meta-item"><span class="cs-meta-key">Beauty / Proxy</span><span class="cs-meta-val">1194 / 214 prims</span></div>
-              <div class="cs-meta-item"><span class="cs-meta-key">Material Family</span><span class="cs-meta-val">Mantle &amp; Cradle MIs</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Material Family</span><span class="cs-meta-val">Mantle &amp; Cradle Surfaces</span></div>
               <div class="cs-meta-item"><span class="cs-meta-key">Interactive Preview</span><span class="cs-meta-val">-82% Savings</span></div>
             </div>
           </div>
@@ -679,7 +1006,7 @@
             <div class="cs-meta-table">
               <div class="cs-meta-item"><span class="cs-meta-key">Metric Span</span><span class="cs-meta-val">15.4 × 16.5 × 1.2 m</span></div>
               <div class="cs-meta-item"><span class="cs-meta-key">Beauty / Proxy</span><span class="cs-meta-val">2646 / 390 prims</span></div>
-              <div class="cs-meta-item"><span class="cs-meta-key">Material Family</span><span class="cs-meta-val">Veil &amp; Ornament MIs</span></div>
+              <div class="cs-meta-item"><span class="cs-meta-key">Material Family</span><span class="cs-meta-val">Veil &amp; Ornament Surfaces</span></div>
               <div class="cs-meta-item"><span class="cs-meta-key">Interactive Preview</span><span class="cs-meta-val">-85% Savings</span></div>
             </div>
           </div>
@@ -729,20 +1056,29 @@ function closeLightbox(e) {
 }
 
 // Section Switching
+function applySuiteSection(target) {
+  document.querySelectorAll('.cs-suite-section').forEach(sec => {
+    if (target === 'all-sections' || sec.id === target) {
+      sec.style.display = 'block';
+    } else {
+      sec.style.display = 'none';
+    }
+  });
+}
+
 document.querySelectorAll('.cs-view-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.cs-view-tab').forEach(t => t.classList.remove('active'));
     tab.classList.add('active');
-    const target = tab.getAttribute('data-section');
-    document.querySelectorAll('.cs-suite-section').forEach(sec => {
-      if (target === 'all-sections' || sec.id === target) {
-        sec.style.display = 'block';
-      } else {
-        sec.style.display = 'none';
-      }
-    });
+    applySuiteSection(tab.getAttribute('data-section'));
   });
 });
+
+// Respect initial active tab on load
+const initialActiveTab = document.querySelector('.cs-view-tab.active');
+if (initialActiveTab) {
+  applySuiteSection(initialActiveTab.getAttribute('data-section'));
+}
 
 // Biome Filtering
 document.querySelectorAll('.cs-filter-pill').forEach(btn => {

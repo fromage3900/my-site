@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" data-page="threejs-ta-showcase" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https: http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:;" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>Interactive Three.js Technical Art Lab | Brennan Shepherd — Melodia</title>
+<meta name="description" content="Real-time WebGL and custom GLSL Technical Art playground by Brennan Shepherd: Chladni acoustic silk landscapes, Prismatic Sky Cathedral orrery, 4-layer cosmic parallax couture shaders, and real-world 5-world GIS elevation maps." />
+<link rel="stylesheet" href="melodia-tokens.css?v=20261127">
+<link rel="stylesheet" href="melodia-luxury-type.css?v=20261127">
+<link rel="stylesheet" href="melodia-editorial.css?v=20261127">
+<link rel="stylesheet" href="melodia-magical-girl.css?v=20261127">
+<link rel="stylesheet" href="melodia-mahou-flourish.css?v=20261127">
+<link rel="stylesheet" href="melodia-components.css?v=20261127">
+<link rel="stylesheet" href="melodia-mobile.css?v=20261127">
+<style>
+  :root {
+    --ta-bg: #0c0819;
+    --ta-card: rgba(20, 15, 36, 0.86);
+    --ta-gold: #d8b872;
+    --ta-sakura: #f4b4ca;
+    --ta-lavender: #c8b6ff;
+    --ta-aqua: #92dae8;
+    --ta-border: rgba(216, 184, 114, 0.28);
+  }
+  html[data-page="threejs-ta-showcase"],
+  html[data-page="threejs-ta-showcase"] body,
+  html[data-page="threejs-ta-showcase"] .melodia-shell {
+    background: radial-gradient(circle at 75% 8%, rgba(244, 180, 202, 0.14), transparent 38%),
+                radial-gradient(circle at 18% 72%, rgba(164, 140, 240, 0.12), transparent 42%),
+                #0c0819 !important;
+    color: #fff8ee !important;
+  }
+  .ta-wrap { max-width: 1460px; margin: 0 auto; padding: 104px 24px 56px; position: relative; z-index: 2; }
+  .ta-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--ta-border); padding-bottom: 1.25rem; }
+  .ta-kicker { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ta-sakura); margin: 0 0 0.45rem; }
+  .ta-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 3rem); margin: 0; color: #fff8ee !important; line-height: 1.12; }
+  .ta-sub { max-width: 780px; color: #d7d0ea !important; margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.55; }
+  .ta-header-links { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .ta-link-pill { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid rgba(216,184,114,0.48); color: #f6dfaa !important; text-decoration: none; background: rgba(24,18,44,0.84); transition: all 0.2s ease; }
+  .ta-link-pill:hover { border-color: var(--ta-sakura); color: #fff !important; background: rgba(244,180,202,0.22); }
+
+  /* Scene Selector Ribbon */
+  .ta-scene-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 960px) { .ta-scene-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 540px) { .ta-scene-tabs { grid-template-columns: 1fr; } }
+  .ta-scene-tab { text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: rgba(20, 15, 38, 0.92); color: #d5cde8; cursor: pointer; transition: all 0.24s ease; display: flex; flex-direction: column; gap: 4px; }
+  .ta-scene-tab:hover { border-color: rgba(216,184,114,0.58); transform: translateY(-2px); }
+  .ta-scene-tab.is-active { border-color: var(--ta-gold); background: linear-gradient(135deg, rgba(64,42,98,0.95), rgba(34,20,62,0.98)) !important; color: #fff; box-shadow: 0 10px 26px rgba(0,0,0,0.5), 0 0 22px rgba(216,184,114,0.2), inset 0 1px 0 rgba(255,255,255,0.18); }
+  .ta-scene-num { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ta-gold); }
+  .ta-scene-name { font-family: var(--font-display); font-size: 1.05rem; color: #fff8ee; }
+  .ta-scene-tag { font-size: 0.78rem; color: #b2a8cc; }
+
+  /* Main Stage Grid */
+  .ta-stage-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 18px; align-items: stretch; }
+  @media (max-width: 1080px) { .ta-stage-grid { grid-template-columns: 1fr; } }
+
+  .ta-viewport-card { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--ta-border); background: #090614; display: flex; flex-direction: column; min-height: 580px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+  .ta-canvas-host { position: relative; flex: 1; width: 100%; min-height: 510px; cursor: grab; }
+  .ta-canvas-host:active { cursor: grabbing; }
+  .ta-hud-top { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 5; }
+  .ta-hud-chip { pointer-events: auto; background: rgba(12, 8, 25, 0.78); backdrop-filter: blur(10px); border: 1px solid rgba(216,184,114,0.34); color: #f6e7c8; border-radius: 999px; padding: 6px 13px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ta-hud-btn { cursor: pointer; transition: all 0.2s; }
+  .ta-hud-btn:hover { border-color: var(--ta-sakura); color: #fff; }
+
+  .ta-telemetry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 13px 18px; background: rgba(10, 7, 22, 0.94); border-top: 1px solid rgba(216,184,114,0.2); }
+  @media (max-width: 680px) { .ta-telemetry { grid-template-columns: repeat(2, 1fr); } }
+  .ta-tele-item { display: flex; flex-direction: column; gap: 2px; }
+  .ta-tele-lbl { font-family: var(--font-mono); font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.12em; color: #9c92ba; }
+  .ta-tele-val { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ta-gold); font-weight: 600; }
+
+  /* Controls Panel */
+  .ta-controls { border-radius: 16px; border: 1px solid var(--ta-border); background: var(--ta-card); backdrop-filter: blur(14px); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .ta-panel-h { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ta-gold); border-bottom: 1px solid rgba(216,184,114,0.2); padding-bottom: 6px; margin: 4px 0 0; }
+  .ta-pass-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ta-chip-btn { padding: 7px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: #dcd4f0; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .ta-chip-btn:hover { border-color: var(--ta-lavender); color: #fff; }
+  .ta-chip-btn.is-active { background: rgba(244,180,202,0.22); border-color: var(--ta-sakura); color: #fff; font-weight: 600; }
+  .ta-preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+  .ta-ctrl-group { display: none; flex-direction: column; gap: 11px; }
+  .ta-ctrl-group.is-active { display: flex; }
+  .ta-slider-row { display: flex; flex-direction: column; gap: 4px; }
+  .ta-slider-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: #dcd4f0; }
+  .ta-slider-top span:last-child { color: var(--ta-sakura); }
+  .ta-slider-row input[type="range"] { width: 100%; accent-color: #e8a9c4; cursor: pointer; }
+  .ta-math-box { margin-top: auto; padding: 12px 14px; border-radius: 10px; background: rgba(8, 5, 18, 0.72); border: 1px solid rgba(200,182,255,0.22); font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.55; color: #cbc2e8; }
+  .ta-math-box strong { color: var(--ta-gold); display: block; margin-bottom: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* Companion Technical Proof Strip */
+  .ta-proof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 2.5rem; }
+  .ta-proof-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--ta-border); background: var(--ta-card); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+  .ta-proof-card:hover { transform: translateY(-4px); border-color: var(--ta-sakura); }
+  .ta-proof-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .ta-proof-body { padding: 14px 16px; }
+  .ta-proof-kicker { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ta-gold); }
+  .ta-proof-body h3 { font-family: var(--font-display); font-size: 1.12rem; margin: 4px 0 6px; color: #fff8ee; }
+  .ta-proof-body p { margin: 0; font-size: 0.86rem; color: #bdb4d6; line-height: 1.48; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to 3D Technical Art Lab</a>
+<div class="melodia-shell astral-mode" data-mg="soft" data-hero="cosmic" data-visual="lookbook" data-effects="starfield,holo" data-nav-cta="recruiter-one-sheet.html" data-nav-cta-label="Recruiter One-Sheet">
+  <header class="shell-nav constellation-nav" aria-label="Melodia navigation">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>MELODIA</a>
+    <nav class="nav-links" aria-label="Sections"></nav>
+    <a class="nav-cta button-premium" href="recruiter-one-sheet.html">Recruiter One-Sheet</a>
+  </header>
+
+  <main id="main" class="ta-wrap">
+    <div class="ta-header">
+      <div>
+        <p class="ta-kicker">✦ Real-Time WebGL · Custom GLSL · Technical Artist Playground ✦</p>
+        <h1 class="ta-title">Three.js Technical Art &amp; Shader Atelier</h1>
+        <p class="ta-sub">
+          Four interactive GPU scenes translating Melodia's Houdini 22, Copernicus PBR, and Unreal Engine 5.8 systems directly into real-time WebGL: standing-wave Chladni landscapes, a prismatic Sky Cathedral orrery, 4-layer cosmic parallax couture shaders, and real European &amp; Faroese GIS elevation topography.
+        </p>
+      </div>
+      <div class="ta-header-links">
+        <a class="ta-link-pill" href="contact-sheets.html">Editorial Contact Sheets →</a>
+        <a class="ta-link-pill" href="hero-renders.html">Karma XPU Gallery →</a>
+        <a class="ta-link-pill" href="realtime-3d-viewer.html">Asset Turntable Studio →</a>
+      </div>
+    </div>
+
+    <!-- 4 Interactive Scene Tabs -->
+    <div class="ta-scene-tabs" role="tablist" aria-label="Interactive Three.js Technical Art Scenes">
+      <button type="button" class="ta-scene-tab is-active" data-scene="chladni-silk" role="tab" aria-selected="true">
+        <span class="ta-scene-num">01 · Procedural Math</span>
+        <span class="ta-scene-name">Chladni Acoustic Silk Field</span>
+        <span class="ta-scene-tag">Real-time standing-wave vertex &amp; normal solver</span>
+      </button>
+      <button type="button" class="ta-scene-tab" data-scene="sky-orrery" role="tab" aria-selected="false">
+        <span class="ta-scene-num">02 · Lighting &amp; Atmosphere</span>
+        <span class="ta-scene-name">Sky Cathedral &amp; Ophanim Orrery</span>
+        <span class="ta-scene-tag">Crystal vaults, nested halos &amp; chromatic grief shift</span>
+      </button>
+      <button type="button" class="ta-scene-tab" data-scene="couture-shader" role="tab" aria-selected="false">
+        <span class="ta-scene-num">03 · Stylized Couture GLSL</span>
+        <span class="ta-scene-name">4-Layer Parallax &amp; Nacre Gown</span>
+        <span class="ta-scene-tag">Thin-film iridescence, nebula parallax &amp; starlight sparkle</span>
+      </button>
+      <button type="button" class="ta-scene-tab" data-scene="gis-atlas" role="tab" aria-selected="false">
+        <span class="ta-scene-num">04 · Real-World GIS DEMs</span>
+        <span class="ta-scene-name">Five-Realm Topography Explorer</span>
+        <span class="ta-scene-tag">Live IGN &amp; Copernicus elevations + slope buildability</span>
+      </button>
+    </div>
+
+    <div class="ta-stage-grid">
+      <!-- Live WebGL Viewport -->
+      <section class="ta-viewport-card" aria-label="Interactive Three.js Viewport">
+        <div class="ta-hud-top">
+          <span class="ta-hud-chip">✦ Drag to Orbit · Scroll to Zoom · Live GLSL</span>
+          <button type="button" id="ta-btn-rotate" class="ta-hud-chip ta-hud-btn">Turntable: ON</button>
+        </div>
+        <div id="ta-webgl-host" class="ta-canvas-host"></div>
+        <div class="ta-telemetry">
+          <div class="ta-tele-item"><span class="ta-tele-lbl">Active Scene</span><span class="ta-tele-val" id="ta-tele-scene">Chladni (3,5) Acoustic Silk</span></div>
+          <div class="ta-tele-item"><span class="ta-tele-lbl">Shader Technique</span><span class="ta-tele-val" id="ta-tele-shader">GLSL Analytical Standing-Wave</span></div>
+          <div class="ta-tele-item"><span class="ta-tele-lbl">Live Mesh Budget</span><span class="ta-tele-val" id="ta-tele-tris">32.8k Tris</span></div>
+          <div class="ta-tele-item"><span class="ta-tele-lbl">Frame Rate</span><span class="ta-tele-val" id="ta-tele-fps">60 FPS</span></div>
+        </div>
+      </section>
+
+      <!-- Live Technical Artist Shader Inspector -->
+      <aside class="ta-controls" aria-label="Shader and Parameter Controls">
+        <div class="ta-panel-h">✧ Render Buffer Inspection</div>
+        <div class="ta-pass-grid" role="group" aria-label="Shader Render Pass">
+          <button type="button" class="ta-chip-btn is-active" data-pass="0">Beauty</button>
+          <button type="button" class="ta-chip-btn" data-pass="1">Cel Toon</button>
+          <button type="button" class="ta-chip-btn" data-pass="2">Normals</button>
+          <button type="button" class="ta-chip-btn" data-pass="3">Field Map</button>
+          <button type="button" class="ta-chip-btn" data-pass="4">Wireframe</button>
+        </div>
+
+        <!-- CONTROLS: SCENE 1 CHLADNI -->
+        <div class="ta-ctrl-group is-active" id="ctrl-chladni-silk">
+          <div class="ta-panel-h">✦ Harmonic Chladni Presets</div>
+          <div class="ta-preset-grid">
+            <button type="button" class="ta-chip-btn is-active" data-chladni="faraway">(3,5) Faraway</button>
+            <button type="button" class="ta-chip-btn" data-chladni="lydian">(4,7) Lydian</button>
+            <button type="button" class="ta-chip-btn" data-chladni="marais">(5,6) Marais</button>
+            <button type="button" class="ta-chip-btn" data-chladni="orrery">(3,7) Orrery</button>
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Harmonic Mode n</span><span id="lbl-ch-n">3</span></div>
+            <input type="range" id="sl-ch-n" min="1" max="9" step="1" value="3">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Harmonic Mode m</span><span id="lbl-ch-m">5</span></div>
+            <input type="range" id="sl-ch-m" min="1" max="9" step="1" value="5">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Silk Pleat Amplitude</span><span id="lbl-ch-amp">0.95</span></div>
+            <input type="range" id="sl-ch-amp" min="0.2" max="1.6" step="0.05" value="0.95">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Gilded Nodal Seam Glow</span><span id="lbl-ch-seam">85%</span></div>
+            <input type="range" id="sl-ch-seam" min="0" max="1" step="0.05" value="0.85">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Thin-Film Iridescence</span><span id="lbl-ch-irid">78%</span></div>
+            <input type="range" id="sl-ch-irid" min="0" max="1.2" step="0.05" value="0.78">
+          </div>
+          <div class="ta-math-box">
+            <strong>Standing-Wave Pipeline Equation</strong>
+            F(u,v) = cos(n&pi;u)cos(m&pi;v) &minus; cos(m&pi;u)cos(n&pi;v)<br>
+            Shared verbatim across Houdini 22 VEX, Unreal Engine 5.8 C++ cymatics, and this GLSL vertex/fragment shader.
+          </div>
+        </div>
+
+        <!-- CONTROLS: SCENE 2 SKY CATHEDRAL ORRERY -->
+        <div class="ta-ctrl-group" id="ctrl-sky-orrery">
+          <div class="ta-panel-h">✦ Chromatic &amp; Orbital Controls</div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Horizon Grief Shift</span><span id="lbl-or-grief">18%</span></div>
+            <input type="range" id="sl-or-grief" min="0" max="1" step="0.02" value="0.18">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Ophanim Halo Tempo</span><span id="lbl-or-tempo">1.0x</span></div>
+            <input type="range" id="sl-or-tempo" min="0" max="2.5" step="0.1" value="1.0">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Crystal Prism Glow</span><span id="lbl-or-disp">85%</span></div>
+            <input type="range" id="sl-or-disp" min="0.1" max="1.5" step="0.05" value="0.85">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Sakura Vortex Flow</span><span id="lbl-or-petals">1.0x</span></div>
+            <input type="range" id="sl-or-petals" min="0" max="2.5" step="0.1" value="1.0">
+          </div>
+          <div class="ta-math-box">
+            <strong>Narrative Mood &amp; Particle Rig</strong>
+            Drives dynamic atmosphere interpolation mirroring Melodia's 90-minute campaign shift from dawn bliss to twilight indigo.
+          </div>
+        </div>
+
+        <!-- CONTROLS: SCENE 3 COUTURE PARALLAX SHADER -->
+        <div class="ta-ctrl-group" id="ctrl-couture-shader">
+          <div class="ta-panel-h">✦ Couture Swatch Presets</div>
+          <div class="ta-preset-grid">
+            <button type="button" class="ta-chip-btn is-active" data-couture="nacre">Nacre Pearl</button>
+            <button type="button" class="ta-chip-btn" data-couture="nebula">Cosmic Nebula</button>
+            <button type="button" class="ta-chip-btn" data-couture="sakura">Sakura Brocade</button>
+            <button type="button" class="ta-chip-btn" data-couture="obsidian">Astral Gold</button>
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>4-Layer Parallax Depth</span><span id="lbl-co-par">65%</span></div>
+            <input type="range" id="sl-co-par" min="0" max="1.2" step="0.05" value="0.65">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Thin-Film Iridescence</span><span id="lbl-co-irid">90%</span></div>
+            <input type="range" id="sl-co-irid" min="0" max="1.3" step="0.05" value="0.90">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Starlight Micro-Sparkle</span><span id="lbl-co-spk">85%</span></div>
+            <input type="range" id="sl-co-spk" min="0" max="1.5" step="0.05" value="0.85">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Stylized Cel Hardness</span><span id="lbl-co-cel">58%</span></div>
+            <input type="range" id="sl-co-cel" min="0" max="1" step="0.05" value="0.58">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Inverted-Hull Outline</span><span id="lbl-co-out">3.2%</span></div>
+            <input type="range" id="sl-co-out" min="0" max="0.06" step="0.004" value="0.032">
+          </div>
+          <div class="ta-math-box">
+            <strong>Tangent-Space Ray-Offset Parallax</strong>
+            4 optical starfield &amp; nebula planes offset along view tangent, layered with cosine thin-film Fresnel &amp; Chladni bullion embroidery.
+          </div>
+        </div>
+
+        <!-- CONTROLS: SCENE 4 REAL-WORLD GIS ATLAS -->
+        <div class="ta-ctrl-group" id="ctrl-gis-atlas">
+          <div class="ta-panel-h">✦ Five Verified Real-World GIS Sites</div>
+          <div class="ta-preset-grid">
+            <button type="button" class="ta-chip-btn" data-gis="0">I · Pointe du Payré</button>
+            <button type="button" class="ta-chip-btn" data-gis="1">II · Ardèche Gorge</button>
+            <button type="button" class="ta-chip-btn" data-gis="2">III · Maillezais</button>
+            <button type="button" class="ta-chip-btn is-active" data-gis="3">IV · Sørvágsvatn</button>
+            <button type="button" class="ta-chip-btn" data-gis="4" style="grid-column: 1 / -1;">V · Vallée des Merveilles (Mont Bego)</button>
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Vertical Exaggeration</span><span id="lbl-gis-ex">1.45x</span></div>
+            <input type="range" id="sl-gis-ex" min="0.4" max="2.6" step="0.05" value="1.45">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Iso-Contour Density</span><span id="lbl-gis-con">14</span></div>
+            <input type="range" id="sl-gis-con" min="0" max="32" step="2" value="14">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Slope Buildability Heatmap</span><span id="lbl-gis-slp">0%</span></div>
+            <input type="range" id="sl-gis-slp" min="0" max="1" step="0.05" value="0">
+          </div>
+          <div class="ta-slider-row">
+            <div class="ta-slider-top"><span>Water Datum Offset</span><span id="lbl-gis-wat">0.00</span></div>
+            <input type="range" id="sl-gis-wat" min="-0.05" max="0.35" step="0.01" value="0">
+          </div>
+          <div class="ta-math-box">
+            <strong>Real IGN &amp; Copernicus Elevation Data</strong>
+            Live WebGL heightmaps downsampled directly from Melodia's SHA-verified GIS DEM locks powering Houdini 22 HeightFields &amp; UE 5.8 PCG.
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Companion Editorial Proof Cards -->
+    <section aria-label="Related Houdini 22 and Karma XPU Proofs">
+      <div class="ta-proof-grid">
+        <a class="ta-proof-card" href="contact-sheets.html">
+          <img src="contact-sheets/editorial-2026/MG_Sheet_00_FiveWorld_Karma_Lookbook.webp" alt="Five Realms of Melodia Karma XPU Editorial Lookbook" loading="lazy">
+          <div class="ta-proof-body">
+            <span class="ta-proof-kicker">✦ 8 Haute-Couture Contact Sheets</span>
+            <h3>Magical-Girl Editorial Lookbook &amp; True Ortho Atlas</h3>
+            <p>Full-resolution Solaris MaterialX + Karma XPU sheets paired with verified real-world DEM hillshades and metric orthographic sections.</p>
+          </div>
+        </a>
+        <a class="ta-proof-card" href="hero-renders.html">
+          <img src="assets/karma-2026/wintertide-chladni-plaza.webp" alt="Shorewake Wintertide Solstice Chladni Star Plaza Karma XPU Render" loading="lazy">
+          <div class="ta-proof-body">
+            <span class="ta-proof-kicker">✧ Curated Karma XPU Stills</span>
+            <h3>Five Worlds, Wintertide Hamlet &amp; Couture Lookdev</h3>
+            <p>Browse 36 curated Pure-Indie Karma XPU renders with filterable discipline views and full-screen lightbox inspection.</p>
+          </div>
+        </a>
+        <a class="ta-proof-card" href="recruiter-one-sheet.html">
+          <img src="assets/karma-2026/couture-bodice-macro.webp" alt="Melusina Geodesic Chladni Bodice Embroidery Macro Karma XPU" loading="lazy">
+          <div class="ta-proof-body">
+            <span class="ta-proof-kicker">✦ Hiring Packet · 60-Second Review</span>
+            <h3>Technical Artist One-Sheet &amp; Resume</h3>
+            <p>Direct recruiter overview covering Houdini 22 SOP/VEX/Copernicus, Unreal Engine 5.8 PCG &amp; Substrate, Python automation, and GLSL/HLSL.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="inner">
+      <span>Brennan Shepherd / Technical Artist &amp; Stylized Environment Artist</span>
+      <span>Interactive Three.js GLSL Atelier · Houdini 22 · Unreal Engine 5.8 · <a href="resume.html" style="color:inherit;text-decoration:underline">Resume</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="melodia-site-nav.js?v=20261127"></script>
+<script src="melodia-threejs-scenes.js?v=20261127"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var app = new MelodiaTAShowcase('ta-webgl-host');
+
+  // Scene tabs
+  var sceneTabs = document.querySelectorAll('.ta-scene-tab');
+  var ctrlGroups = document.querySelectorAll('.ta-ctrl-group');
+  sceneTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var key = tab.getAttribute('data-scene');
+      sceneTabs.forEach(function (t) {
+        var on = (t === tab);
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      ctrlGroups.forEach(function (g) {
+        g.classList.toggle('is-active', g.id === 'ctrl-' + key);
+      });
+      app.buildScene(key);
+    });
+  });
+
+  // Render pass buttons
+  var passBtns = document.querySelectorAll('[data-pass]');
+  passBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = parseInt(btn.getAttribute('data-pass'), 10);
+      passBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      app.setPassMode(p);
+    });
+  });
+
+  // Turntable toggle
+  var btnRot = document.getElementById('ta-btn-rotate');
+  if (btnRot) {
+    btnRot.addEventListener('click', function () {
+      app.autoRotate = !app.autoRotate;
+      btnRot.textContent = 'Turntable: ' + (app.autoRotate ? 'ON' : 'OFF');
+    });
+  }
+
+  // Scene 1: Chladni sliders & presets
+  function bindRange(id, lblId, fmt, fn) {
+    var el = document.getElementById(id);
+    var lbl = document.getElementById(lblId);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var v = parseFloat(el.value);
+      if (lbl) lbl.textContent = fmt(v);
+      fn(v);
+    });
+  }
+  bindRange('sl-ch-n', 'lbl-ch-n', function (v) { return String(v); }, function (v) { app.state.chladni.n = v; });
+  bindRange('sl-ch-m', 'lbl-ch-m', function (v) { return String(v); }, function (v) { app.state.chladni.m = v; });
+  bindRange('sl-ch-amp', 'lbl-ch-amp', function (v) { return v.toFixed(2); }, function (v) { app.state.chladni.amp = v; });
+  bindRange('sl-ch-seam', 'lbl-ch-seam', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.chladni.seam = v; });
+  bindRange('sl-ch-irid', 'lbl-ch-irid', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.chladni.irid = v; });
+
+  document.querySelectorAll('[data-chladni]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-chladni]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var p = app.applyChladniPreset(btn.getAttribute('data-chladni'));
+      if (p) {
+        document.getElementById('sl-ch-n').value = p.n; document.getElementById('lbl-ch-n').textContent = p.n;
+        document.getElementById('sl-ch-m').value = p.m; document.getElementById('lbl-ch-m').textContent = p.m;
+        document.getElementById('sl-ch-amp').value = p.amp; document.getElementById('lbl-ch-amp').textContent = p.amp.toFixed(2);
+        document.getElementById('sl-ch-seam').value = p.seam; document.getElementById('lbl-ch-seam').textContent = Math.round(p.seam * 100) + '%';
+        document.getElementById('sl-ch-irid').value = p.irid; document.getElementById('lbl-ch-irid').textContent = Math.round(p.irid * 100) + '%';
+      }
+    });
+  });
+
+  // Scene 2: Orrery sliders
+  bindRange('sl-or-grief', 'lbl-or-grief', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.orrery.grief = v; });
+  bindRange('sl-or-tempo', 'lbl-or-tempo', function (v) { return v.toFixed(1) + 'x'; }, function (v) { app.state.orrery.tempo = v; });
+  bindRange('sl-or-disp', 'lbl-or-disp', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.orrery.dispersion = v; });
+  bindRange('sl-or-petals', 'lbl-or-petals', function (v) { return v.toFixed(1) + 'x'; }, function (v) { app.state.orrery.petals = v; });
+
+  // Scene 3: Couture sliders & presets
+  bindRange('sl-co-par', 'lbl-co-par', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.couture.parallax = v; });
+  bindRange('sl-co-irid', 'lbl-co-irid', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.couture.irid = v; });
+  bindRange('sl-co-spk', 'lbl-co-spk', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.couture.sparkle = v; });
+  bindRange('sl-co-cel', 'lbl-co-cel', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.couture.cel = v; });
+  bindRange('sl-co-out', 'lbl-co-out', function (v) { return (v * 100).toFixed(1) + '%'; }, function (v) { app.state.couture.outline = v; });
+
+  document.querySelectorAll('[data-couture]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-couture]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      var p = app.applyCouturePreset(btn.getAttribute('data-couture'));
+      if (p) {
+        document.getElementById('sl-co-par').value = p.parallax; document.getElementById('lbl-co-par').textContent = Math.round(p.parallax * 100) + '%';
+        document.getElementById('sl-co-irid').value = p.irid; document.getElementById('lbl-co-irid').textContent = Math.round(p.irid * 100) + '%';
+        document.getElementById('sl-co-spk').value = p.sparkle; document.getElementById('lbl-co-spk').textContent = Math.round(p.sparkle * 100) + '%';
+        document.getElementById('sl-co-cel').value = p.cel; document.getElementById('lbl-co-cel').textContent = Math.round(p.cel * 100) + '%';
+      }
+    });
+  });
+
+  // Scene 4: GIS sliders & world buttons
+  bindRange('sl-gis-ex', 'lbl-gis-ex', function (v) { return v.toFixed(2) + 'x'; }, function (v) { app.state.gis.exag = v; });
+  bindRange('sl-gis-con', 'lbl-gis-con', function (v) { return String(Math.round(v)); }, function (v) { app.state.gis.contours = v; });
+  bindRange('sl-gis-slp', 'lbl-gis-slp', function (v) { return Math.round(v * 100) + '%'; }, function (v) { app.state.gis.slopeBlend = v; });
+  bindRange('sl-gis-wat', 'lbl-gis-wat', function (v) { return v.toFixed(2); }, function (v) { app.state.gis.waterShift = v; });
+
+  document.querySelectorAll('[data-gis]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('[data-gis]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      app.setGisWorld(parseInt(btn.getAttribute('data-gis'), 10));
+    });
+  });
+
+  // Allow deep-linking via ?scene=sky-orrery|couture-shader|gis-atlas
+  var qScene = new URLSearchParams(window.location.search).get('scene');
+  if (qScene) {
+    var target = document.querySelector('.ta-scene-tab[data-scene="' + qScene + '"]');
+    if (target) target.click();
+  }
+});
+</script>
+</body>
+</html>
