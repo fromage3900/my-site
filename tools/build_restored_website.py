@@ -21,6 +21,12 @@ WIX = ROOT / "wix"
 # Explicit public routes. Private dashboards and retired placeholders stay out.
 PAGES = (
     "index.html",
+    "threejs-ta-showcase.html",
+    "contact-sheets.html",
+    "application-hub.html",
+    "design-specs.html",
+    "sakura-case-study.html",
+    "melodia-passport-embed.html",
     "curated-art.html",
     "world-bible.html",
     "hero-renders.html",
@@ -134,77 +140,8 @@ def petit_the_ready() -> bool:
 
 
 def original_home() -> str:
-    """Retain editable Night Velvet HTML, Figma adornments and original typography."""
-    source = (WIX / "index.html").read_text(encoding="utf-8-sig")
-    # Previously rejected, low-quality Sakura hero was removed from the allowed
-    # release. Replace its image URL, caption and metadata with an existing,
-    # authored Faraway Mother environment; do not regenerate or change design.
-    old = "hero-sakura-dream-ink-shrine.webp"
-    new = "faraway_hero_heart_gate.webp"
-    assert (ROOT / "generated/assets/unreal" / new).is_file(), "Missing original Faraway Mother hero"
-    source = source.replace(old, new)
-    source = source.replace(
-        "Sakura Dream: a stone bridge beneath floating island gardens, Unreal Engine environment study",
-        "Faraway Mother: textile architecture and Heart Gate, Unreal Engine environment study",
-    ).replace("Unreal Engine · Sakura Dream", "Unreal Engine · Faraway Mother")
-    # The recruiter-focused source previously disabled every magical effect.
-    # Restore the authored 2D starfield and dream-shader hooks while retaining
-    # the gesture-based sitewide Three.js cursor added by melodia-site-nav.js.
-    source = source.replace('data-effects="none"', 'data-effects="starfield,holo,magical,orrery"')
-    source = source.replace(
-        '<link rel="stylesheet" href="melodia-hero-scene.css?v=20261113a" />',
-        '<link rel="stylesheet" href="melodia-hero-scene.css?v=20261113a" />\n'
-        '<link rel="stylesheet" href="melodia-starfield.css">\n'
-        '<link rel="stylesheet" href="melodia-magical-girl.css">\n'
-        '<link rel="stylesheet" href="melodia-dream-shaders.css">\n'
-        '<link rel="stylesheet" href="melodia-editorial-ornaments.css">',
-    )
-    source = source.replace(
-        '<script src="melodia-editorial.js?v=20260921p1"></script>',
-        '<script src="melodia-starfield.js"></script>\n'
-        '<script src="melodia-orrery-system.js"></script>\n'
-        '<script src="melodia-magical-girl.js"></script>\n'
-        '<script src="melodia-editorial.js?v=20260921p1"></script>',
-    )
-    # This is another section, not a replacement of the original three-card
-    # environment/technical-art/about foyer. Let the original interface breathe.
-    atelier = """<section class="band astral" id="interactive-atelier" aria-labelledby="atelier-title">
-<div class="inner">
-  <div class="section-head">
-    <div><p class="eyebrow magazine-kicker">Interactive studio · Little worlds to wander</p>
-      <h2 id="atelier-title">An atelier of curiosities.</h2></div>
-    <p>Three small interactive rooms: portraits, living light and sculpted objects.</p>
-  </div>
-  <nav class="home-foyer-grid" aria-label="Three signature interactive experiences">
-    <a class="home-foyer-card" href="melusina-photo-studio.html"><img src="../generated/optimized/curated-art/melusina_beauty_eevee_20260715c_01-1280.webp" alt="" loading="lazy"><span class="home-foyer-scrim" aria-hidden="true"></span><span class="home-foyer-copy"><span class="home-foyer-kicker">01 · Portrait atelier</span><strong>Melusina Photo Studio</strong><span>Choose a pose, frame a portrait and tint the atmosphere.</span></span></a>
-    <a class="home-foyer-card atelier-particle-card" href="mahou-particle-garden.html"><img src="assets/figma/mdl-sparkle-cluster.svg" alt="" loading="lazy"><span class="home-foyer-scrim" aria-hidden="true"></span><span class="home-foyer-copy"><span class="home-foyer-kicker">02 · Living particles</span><strong>Mahou Particle Garden</strong><span>Touch petals, pearls and musical motes; awaken a sigil.</span></span></a>
-    <a class="home-foyer-card" href="studio-3d-viewer.html"><img src="../generated/assets/props/violin_komikaze_three_quarter.png" alt="" loading="lazy"><span class="home-foyer-scrim" aria-hidden="true"></span><span class="home-foyer-copy"><span class="home-foyer-kicker">03 · Crafted objects</span><strong>The Object Atelier</strong><span>Explore the flagship 3D Studio: instruments, materials and sculpted forms.</span></span></a>
-  </nav>
-  <p class="atelier-archive-links">More from the studio: <a href="portfolio-moodboard.html">3D moodboard</a> · <a href="constellation-brush.html">Constellation Brush</a> · <a href="../melodia/folio/index.html">Traveling Folio</a> · <a href="melodia-living-worlds.html">Living Worlds</a></p>
-</div></section>
-"""
-    if petit_the_ready():
-        atelier = atelier.replace('href="studio-3d-viewer.html"><img src="../generated/assets/props/violin_komikaze_three_quarter.png"', 'href="petit-the/index.html"><img src="petit-the/scene-preview.png"').replace('<strong>The Object Atelier</strong><span>Explore the flagship 3D Studio: instruments, materials and sculpted forms.</span>', '<strong>Petit Thé</strong><span>Enter the Object Atelier: a tiny patisserie, porcelain and floating blossoms.</span>')
-    assert '</main>' in source
-    source = source.replace('</main>', atelier + '\n</main>', 1)
-    # The previous source styling explicitly fixes the first three-card grid.
-    # Scope the three featured rooms without changing the original foyer.
-    source = source.replace(
-        '</head>',
-        '<style id="atelier-home-layout">'
-        '#interactive-atelier{padding-block:clamp(46px,6vw,90px);}'
-        '#interactive-atelier .home-foyer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}'
-        '#interactive-atelier .home-foyer-card{grid-column:auto!important;min-height:280px!important}'
-        '#interactive-atelier .home-foyer-card img{width:100%;height:100%;object-fit:cover}'
-        '#interactive-atelier .atelier-particle-card img{object-fit:contain;padding:clamp(22px,5vw,66px)}'
-        '#interactive-atelier .atelier-archive-links{margin-top:24px;text-align:center;line-height:1.8}'
-        '#interactive-atelier .atelier-archive-links a{text-underline-offset:4px}'
-        '@media(max-width:780px){#interactive-atelier .home-foyer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}'
-        '@media(max-width:560px){#interactive-atelier .home-foyer-grid{grid-template-columns:1fr}}'
-        '</style></head>', 1,
-    )
-    assert "celestial-brush-sitewide.js" in (WIX / "melodia-site-nav.js").read_text(encoding="utf-8")
-    return source
+    """The editable wix 2026 lookbook homepage is the published authority."""
+    return (WIX / "index.html").read_text(encoding="utf-8-sig")
 
 
 def restore_archive_page(page: str, text: str) -> str:
@@ -238,6 +175,20 @@ def collect_touchdesigner(text: str) -> None:
             put(path)
 
 
+PUBLIC_REFERENCES = re.compile(
+    r"(?:[./]{0,3})?(public/[A-Za-z0-9_.\-/]+\.(?:png|webp|jpg|jpeg|svg|gif|mp4|webm|json))",
+    re.IGNORECASE,
+)
+
+
+def collect_public(text: str) -> None:
+    for m in PUBLIC_REFERENCES.finditer(text):
+        relative = m.group(1).split("?")[0]
+        path = ROOT / relative
+        if path.is_file() and path.suffix.lower() in ASSET_SUFFIXES:
+            put(path)
+
+
 def main() -> None:
     if OUT.exists():
         rmtree(OUT)
@@ -253,6 +204,7 @@ def main() -> None:
         emit("wix/" + page, text)
         collect_generated(text)
         collect_touchdesigner(text)
+        collect_public(text)
 
     # Keep WebGL lazy: only open the diorama after navigating to its room.
     if petit_the_ready():
@@ -272,8 +224,9 @@ def main() -> None:
                 content = file.read_text(encoding="utf-8-sig")
                 collect_generated(content)
                 collect_touchdesigner(content)
+                collect_public(content)
 
-    for relative_dir in ("assets/figma", "assets/editorial", "models", "textures"):
+    for relative_dir in ("assets/figma", "assets/editorial", "models", "textures", "contact-sheets"):
         directory = WIX / relative_dir
         if directory.exists():
             for f in directory.rglob("*"):
@@ -387,21 +340,18 @@ def main() -> None:
         if 'src="./app.js"' not in page or 'id="stage"' not in page:
             raise RuntimeError(f"Viewer entry point lost its WebGL stage or module: {entry}")
     home = (OUT / "wix/index.html").read_text(encoding="utf-8")
-    assert 'data-effects="starfield,holo,magical,orrery"' in home
-    assert "An atelier of curiosities." in home
+    assert "threejs-ta-showcase.html" in home
+    assert "contact-sheets.html" in home
+    assert "assets/karma-2026/kaleido-sky-cathedral.webp" in home
     assert "hero-sakura-dream-ink-shrine.webp" not in home
-    assert "melodia-starfield.js" in home
-    assert "melodia-hero-scene.css" in home
-    assert "constellation-brush.html" in home
-    assert "melusina-photo-studio.html" in home
-    featured = re.search(r'<nav class="home-foyer-grid" aria-label="Three signature interactive experiences">([\s\S]*?)</nav>', home)
-    assert featured, "Curated interactive atelier is missing"
-    featured_links = re.findall(r'href="([^"]+)"', featured.group(1))
-    assert [link.split("?")[0] for link in featured_links] == [
-        "melusina-photo-studio.html", "mahou-particle-garden.html", ("petit-the/index.html" if petit_the_ready() else "studio-3d-viewer.html")
-    ], "Feature one object viewer alongside portraits and particles"
-    for name in ("faraway_heart_gate_approach.webp", "chladni_vfx/2026-11-16/L_CelestialPond/sakura_pearl/frame_0064.png", "chladni_vfx/2026-11-16/L_CelestialPond/moonlit_teal/frame_0064.png"):
-        assert "generated/assets/unreal/" + name in PUBLISHED, f"Missing recent study: {name}"
+    for name in (
+        "wix/threejs-ta-showcase.html",
+        "wix/assets/karma-2026/kaleido-sky-cathedral.webp",
+        "wix/contact-sheets/editorial-2026/MG_Sheet_00_FiveWorld_Karma_Lookbook.webp",
+        "wix/melodia-threejs-scenes.js",
+    ):
+        if name not in PUBLISHED:
+            raise RuntimeError(f"Missing 2026 lookbook dependency: {name}")
     if petit_the_ready():
         assert all("wix/petit-the/" + name in PUBLISHED for name in PETIT_THE_FILES)
     for key in ("wix/melodia-photobooth.js", "wix/melodia-photobooth.css",
