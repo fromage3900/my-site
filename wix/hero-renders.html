@@ -205,6 +205,41 @@
     line-height: 1.4;
   }
 
+  .vista-media-frame a {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .vista-media-frame-study {
+    aspect-ratio: 16 / 10;
+  }
+  .motion-card-featured {
+    grid-column: 1 / -1;
+  }
+  .motion-player-frame-ultrawide {
+    aspect-ratio: 21 / 9;
+  }
+  .motion-player-frame-ultrawide video,
+  .motion-card-featured .motion-player-frame video {
+    object-fit: contain;
+    background: #090b10;
+  }
+  .demo-reel-player {
+    width: 100%;
+    background: #090b10;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+  }
+  .demo-reel-player video {
+    width: 100%;
+    height: auto;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #090b10;
+  }
+
   @media (max-width: 768px) {
     .curated-vistas-grid,
     .motion-grid {
@@ -407,7 +442,166 @@
   </div>
 </section>
 
+<!-- 2026 DEMO REEL PREVIEW -->
+<section class="band paper fashion-band ivory" id="demo-reel-2026" data-surface="ivory">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Portfolio Motion · Preview Cut</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">2026 Demo Reel</p>
+        <h2>2026 Demo Reel (480p Preview · 0:31)</h2>
+      </div>
+      <p class="human-lede">A short 480p preview of the 2026 demo reel. Press play to hear the stereo soundtrack; the player stays paused until you start it.</p>
+    </div>
+    <article class="demo-reel-player">
+      <video controls playsinline preload="metadata" poster="assets/touchdesigner/aaa_01_sheep_beauty_1080p.webp" aria-label="2026 Demo Reel (480p Preview · 0:31)">
+        <source src="assets/reel/brennan-shepherd-demo-reel-2026-480p.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </article>
+  </div>
+</section>
 
+<!-- BELUGA COSMIC FLIGHT & WINTERTIDE CHAPEL (UE 5.8) -->
+<section class="band astral fashion-band" id="beluga-wintertide">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Unreal Engine 5.8 · Live PIE &amp; Editorial Lookdev</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">Real-Time Engine Verification</p>
+        <h2>Beluga Cosmic Flight &amp; Wintertide Chapel (UE 5.8)</h2>
+      </div>
+      <p class="human-lede">Live Unreal Engine 5.8 PIE frames and MegaLights editorial lookdev passes verifying playable traversal, Substance-synced couture materials, directional snow glitter HLSL, and modular Gothic trim architecture.</p>
+    </div>
+
+    <div class="curated-vistas-grid">
+      <article class="vista-card vista-card-wide">
+        <div class="vista-media-frame">
+          <a href="assets/ue58-2026/beluga-orrery-hero.webp">
+            <img src="assets/ue58-2026/beluga-orrery-hero.webp" alt="Melusina riding Mr. Beluga through the Cosmic Orrery in live Unreal Engine 5.8 PIE" width="1920" height="1080" loading="lazy" decoding="async">
+          </a>
+          <div class="vista-badge">UE 5.8 · Live PIE</div>
+        </div>
+        <div class="vista-details">
+          <h3>Melusina &amp; Mr. Beluga — Cosmic Orrery Flight</h3>
+          <p class="vista-caption">Mounted Celestial Traversal &amp; Sovereign Couture Runtime</p>
+          <p class="vista-note">Unbroken live PIE sequence pairing mounted flight through the vaulted Cosmic Orrery with 106 Substance-synced 4K couture textures and real-time garment dynamics.</p>
+          <p class="vista-note">Unreal Engine 5.8 PIE · Substance Live Sync · KawaiiPhysics · Nanite</p>
+        </div>
+      </article>
+
+      <article class="vista-card">
+        <div class="vista-media-frame vista-media-frame-study">
+          <a href="assets/ue58-2026/beluga-melusina-riding.webp">
+            <img src="assets/ue58-2026/beluga-melusina-riding.webp" alt="Melusina and Mr. Beluga celestial mount silhouette lookdev study" width="1600" height="1000" loading="lazy" decoding="async">
+          </a>
+          <div class="vista-badge">Lookdev · Beluga</div>
+        </div>
+        <div class="vista-details">
+          <h3>Melusina &amp; Mr. Beluga — Celestial Mount Study</h3>
+          <p class="vista-caption">Character &amp; Mount Silhouette Lookdev</p>
+        </div>
+      </article>
+
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <a href="assets/ue58-2026/wintertide-chapel-editorial.webp">
+            <img src="assets/ue58-2026/wintertide-chapel-editorial.webp" alt="Wintertide Chapel twilight editorial lighting pass in Unreal Engine 5.8" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="vista-badge">UE 5.8 · Wintertide</div>
+        </div>
+        <div class="vista-details">
+          <h3>Wintertide Chapel — Twilight Editorial Pass</h3>
+          <p class="vista-caption">MegaLights Atmospheric Grade &amp; 17,078-Instance PCG Hamlet</p>
+          <p class="vista-note">Scripted editorial lighting pass balancing warm 3,000K architectural MegaLights against twilight sky fills across the Wintertide Chapel and surrounding dressed village.</p>
+          <p class="vista-note">UE 5.8 MegaLights · Baked PCG Volumes · Movie Render Queue 4K</p>
+        </div>
+      </article>
+
+      <article class="vista-card">
+        <div class="vista-media-frame">
+          <a href="assets/ue58-2026/wintertide-snow-glitter-arch.webp">
+            <img src="assets/ue58-2026/wintertide-snow-glitter-arch.webp" alt="Wintertide chapel archways with directional snow glitter HLSL and modular Gothic trim" width="1600" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="vista-badge">UE 5.8 · HLSL</div>
+        </div>
+        <div class="vista-details">
+          <h3>Wintertide Archways &amp; Directional Snow Glitter</h3>
+          <p class="vista-caption">Custom Snow Sparkle HLSL &amp; Modular Gothic Trim Alignment</p>
+          <p class="vista-note">Close architectural proof combining custom directional snow-glitter HLSL micro-facets, triplanar masonry blending, and texel-locked Gothic trim sheets.</p>
+          <p class="vista-note">Custom HLSL Snow Glitter · Triplanar Masonry · Modular Gothic Trim</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WINTERTIDE & INVERNOSHOW MOTION CUTS -->
+<section class="band paper fashion-band ivory" id="wintertide-motion" data-surface="ivory">
+  <div class="inner">
+    <div class="editorial-rule"><span class="diamond" aria-hidden="true"></span><span>Wintertide · InvernoShow Motion</span><span class="diamond" aria-hidden="true"></span></div>
+    <div class="section-head">
+      <div>
+        <p class="eyebrow magazine-kicker">Chapel, Nocturne &amp; Breakdown Cuts</p>
+        <h2>Wintertide &amp; InvernoShow Motion Cuts</h2>
+      </div>
+      <p class="human-lede">Silent lighting and camera studies loop in place. The InvernoShow breakdown reel includes stereo audio, so it waits for play.</p>
+    </div>
+
+    <div class="motion-grid">
+      <article class="motion-card motion-card-featured">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="assets/ue58-2026/wintertide-chapel-editorial.webp" aria-label="Wintertide Chapel — Real-Time Lighting &amp; Snow Showcase">
+            <source src="assets/ue58-2026/wintertide-chapel-showcase.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+          <div class="motion-badge">UE 5.8 MRQ · Wintertide Chapel</div>
+        </div>
+        <div class="motion-details">
+          <h3>Wintertide Chapel — Real-Time Lighting &amp; Snow Showcase</h3>
+          <p class="motion-caption">Unreal Engine 5.8 Movie Render Queue pass showcasing MegaLights twilight contrast, Niagara crystal snowfall, and baked PCG village dressing.</p>
+        </div>
+      </article>
+
+      <article class="motion-card">
+        <div class="motion-player-frame">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="assets/wintertide/wintertide-chapel-pass19-hero-dolly-720p-poster.webp" aria-label="Wintertide Chapel — Hero Dolly (Pass 19, 720p)">
+            <source src="assets/wintertide/wintertide-chapel-pass19-hero-dolly-720p.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="motion-details">
+          <h3>Wintertide Chapel — Hero Dolly (Pass 19, 720p)</h3>
+        </div>
+      </article>
+
+      <article class="motion-card">
+        <div class="motion-player-frame motion-player-frame-ultrawide">
+          <video autoplay loop muted playsinline controls preload="metadata" poster="assets/wintertide/wintertide-nocturne-5stage-aov-wipe-v2-poster.webp" aria-label="Wintertide Nocturne — 5-Stage AOV Wipe">
+            <source src="assets/wintertide/wintertide-nocturne-5stage-aov-wipe-v2.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="motion-details">
+          <h3>Wintertide Nocturne — 5-Stage AOV Wipe</h3>
+        </div>
+      </article>
+
+      <article class="motion-card motion-card-featured">
+        <div class="motion-player-frame">
+          <video controls playsinline preload="metadata" poster="assets/wintertide/inverno-show-breakdown-reel-v2-poster.webp" aria-label="InvernoShow — VFX Breakdown Reel">
+            <source src="assets/wintertide/inverno-show-breakdown-reel-v2.mp4" type="video/mp4">
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="motion-details">
+          <h3>InvernoShow — VFX Breakdown Reel</h3>
+          <p class="motion-caption">Three effects from my Christmas film, taken apart: a cockatoo built from three leaf shapes, a carol turned into a gold stave and snowflakes, and a fire that freezes from the bowl up. The film clips are from a draft cut.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- 2560x1440 CURATED HERO REALMS SECTION -->
 <section class="band astral fashion-band" id="curated-hero-realms-20261011">
