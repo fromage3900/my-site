@@ -334,11 +334,11 @@ def main() -> None:
         emit("index.html", '<meta http-equiv="refresh" content="0;url=wix/index.html">')
     emit(".nojekyll", "")
     emit("404.html", '<!doctype html><html lang="en"><meta charset="utf-8"><title>Not found</title>'
-         '<body><p>That room is not open. <a href="/wix/index.html">Back to the atelier</a>.</p></body></html>')
-    emit("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://www.fromageart.xyz/sitemap.xml\n")
+         '<body><p>That room is not open. <a href="/my-site/wix/index.html">Back to the atelier</a>.</p></body></html>')
+    emit("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://fromage3900.github.io/my-site/sitemap.xml\n")
     emit("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>'
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-         + ''.join('<url><loc>https://www.fromageart.xyz/wix/' + p
+         + ''.join('<url><loc>https://fromage3900.github.io/my-site/wix/' + p
                    + '</loc></url>' for p in PAGES)
          + '</urlset>')
 
