@@ -349,6 +349,18 @@ def main() -> None:
         "wix/melodia-living-worlds.js", "wix/melodia-3d-viewport.js",
         "wix/portfolio-moodboard.html", "wix/melusina-photo-studio.html",
         "wix/assets/figma/nv-rose-satin.svg", "melodia/folio/index.html",
+        "wix/assets/ue58-2026/beluga-orrery-hero.webp",
+        "wix/assets/ue58-2026/beluga-melusina-riding.webp",
+        "wix/assets/ue58-2026/wintertide-chapel-editorial.webp",
+        "wix/assets/ue58-2026/wintertide-snow-glitter-arch.webp",
+        "wix/assets/ue58-2026/wintertide-chapel-showcase.mp4",
+        "wix/assets/wintertide/wintertide-chapel-pass19-hero-dolly-720p.mp4",
+        "wix/assets/wintertide/wintertide-chapel-pass19-hero-dolly-720p-poster.webp",
+        "wix/assets/wintertide/wintertide-nocturne-5stage-aov-wipe-v2.mp4",
+        "wix/assets/wintertide/wintertide-nocturne-5stage-aov-wipe-v2-poster.webp",
+        "wix/assets/wintertide/inverno-show-breakdown-reel-v2.mp4",
+        "wix/assets/wintertide/inverno-show-breakdown-reel-v2-poster.webp",
+        "wix/assets/reel/brennan-shepherd-demo-reel-2026-480p.mp4",
     )
     # Gate the actual Pages artifact, not merely the editable source tree.
     viewer_root = "tools/fromage-webgl-kit/"
