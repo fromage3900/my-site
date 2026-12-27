@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8"><title>Grove material regression</title>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
+<pre id="result">Running…</pre>
+<script type="module">
+import * as THREE from 'three';
+import { buildParts } from './js/grove.js';
+const out = document.querySelector('#result');
+const checks = [];
+const assert = (condition, name) => { if (!condition) throw Error(name); checks.push('PASS '+name); };
+try {
+  const map = new THREE.DataTexture(new Uint8Array([255,128,128,255]),1,1);
+  const normalMap = map.clone();
+  const source = new THREE.MeshPhysicalMaterial({name:'shared-name',map,normalMap,alphaTest:0.5,roughness:0.3,metalness:0.7,iridescence:0.6,vertexColors:true});
+  const source2 = source.clone(); source2.color.set('#55aa66');
+  const root = new THREE.Group();
+  for (const material of [source,source2]) {
+    const geometry = new THREE.PlaneGeometry(1,1);
+    geometry.setAttribute('color',new THREE.Float32BufferAttribute(new Float32Array(geometry.attributes.position.count*3).fill(0.8),3));
+    root.add(new THREE.Mesh(geometry,material));
+  }
+  const classic = buildParts(root,{height:1,maxParts:5},'classic');
+  const toon = buildParts(root,{height:1,maxParts:5},'toon');
+  const pbr = buildParts(root,{height:1,maxParts:5},'pbr');
+  assert(classic.length===1 && !classic[0].geo.attributes.uv && !classic[0].mat.map,'classic grouping and strip unchanged');
+  assert(toon.length===2 && toon.every(p=>p.geo.attributes.uv && p.geo.attributes.color),'authored UVs, colours and distinct material identity');
+  assert(toon.every(p=>p.mat.isMeshToonMaterial && p.mat.map===map && p.mat.normalMap===normalMap && p.mat.alphaTest===0.5 && p.mat.vertexColors),'toon map and cutout transfer');
+  assert(pbr.every(p=>p.mat.isMeshPhysicalMaterial && p.mat.map===map && p.mat.roughness===0.3 && p.mat.metalness===0.7 && p.mat.iridescence===0.6),'PBR clone preserves physical parameters');
+  assert(source.map===map && source.isMeshPhysicalMaterial,'source not mutated');
+  out.textContent=checks.join('\n')+'\nPASS all';
+  document.documentElement.dataset.result='pass';
+} catch (e) {
+  out.textContent=checks.join('\n')+'\nFAIL '+e.message;
+  document.documentElement.dataset.result='fail';
+  throw e;
+}
+</script>

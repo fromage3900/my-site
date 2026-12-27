@@ -11,6 +11,44 @@ export const GROVE_SELECTION = Object.freeze({
   bush: { root: 'ASSET_FLR_moonfern_young', height: 1.10, maxParts: 3 },
   grass: { root: 'ASSET_FLR_short_grass', height: 0.64, maxParts: 2 },
 });
+// Explicit A/B: unchanged classic, authored toon maps, or full source PBR.
+const requestedMaterials = new URLSearchParams(window.location.search).get('materials');
+export const groveMaterialMode = ['toon', 'pbr'].includes(requestedMaterials)
+  ? requestedMaterials : 'classic';
+
+export function groveMaterial(source, mode = groveMaterialMode) {
+  const color = source?.color?.clone() || new THREE.Color('#ffffff');
+  const common = {
+    emissive: source?.emissive?.clone() || new THREE.Color('#000000'),
+    emissiveIntensity: source?.emissiveIntensity ?? 1,
+    transparent: !!source?.transparent,
+    opacity: source?.opacity ?? 1,
+  };
+  if (mode === 'classic') return celMaterial(color, { ...common, side: THREE.DoubleSide });
+  // Retain glTF's full physical material/extensions in the reference mode.
+  if (mode === 'pbr' && source) return source.clone();
+  // Toon keeps existing RGB lighting bands while retaining supported surface maps.
+  // Metallic/roughness/iridescence are deliberately not faked in MeshToonMaterial.
+  return celMaterial(color, {
+    ...common, nprRole: 'foliage',
+    map: source?.map ?? null,
+    normalMap: source?.normalMap ?? null,
+    normalScale: source?.normalScale?.clone() ?? new THREE.Vector2(1, 1),
+    normalMapType: source?.normalMapType ?? THREE.TangentSpaceNormalMap,
+    aoMap: source?.aoMap ?? null,
+    aoMapIntensity: source?.aoMapIntensity ?? 1,
+    lightMap: source?.lightMap ?? null,
+    lightMapIntensity: source?.lightMapIntensity ?? 1,
+    emissiveMap: source?.emissiveMap ?? null,
+    alphaMap: source?.alphaMap ?? null,
+    alphaTest: source?.alphaTest ?? 0,
+    vertexColors: !!source?.vertexColors,
+    side: source?.side ?? THREE.DoubleSide,
+    depthWrite: source?.depthWrite ?? true,
+    depthTest: source?.depthTest ?? true,
+    toneMapped: source?.toneMapped ?? true,
+  });
+}
 let cached;
 async function sceneTemplate() {
   if (!cached) {
@@ -25,17 +63,31 @@ async function sceneTemplate() {
 }
 // Flatten the original showroom's per-object transforms into geometry in
 // asset-local space and merge by material to prevent 533 individual draw calls.
-function buildParts(root, spec) {
+export function buildParts(root, spec, mode = groveMaterialMode) {
   root.updateWorldMatrix(true, true);
   const inverse = root.matrixWorld.clone().invert(), groups = new Map();
   root.traverse(obj => {
     if (!obj.isMesh || !obj.geometry?.attributes?.position) return;
     if (Array.isArray(obj.material)) throw new Error(root.name + ': multi-material primitives unsupported');
-    const key = obj.material?.name || 'unnamed';
     const mat = inverse.clone().multiply(obj.matrixWorld);
-    let geo = obj.geometry.index ? obj.geometry.toNonIndexed() : obj.geometry.clone();
-    for (const a of Object.keys(geo.attributes)) if (a !== 'position' && a !== 'normal') geo.deleteAttribute(a);
+    const authored = mode !== 'classic';
+    // Static scatter only; reject unsupported deformation or mirrored transforms
+    // rather than silently baking incorrect tangent frames or triangle winding.
+    if (authored && (obj.isSkinnedMesh || obj.isInstancedMesh ||
+        Object.keys(obj.geometry.morphAttributes).length || mat.determinant() <= 0))
+      throw new Error(root.name + ': authored scatter requires static non-mirrored geometry');
+    const geo = obj.geometry.index ? obj.geometry.toNonIndexed() : obj.geometry.clone();
+    const keep = authored
+      ? new Set(['position', 'normal', 'uv', 'uv1', 'uv2', 'uv3', 'color', 'tangent'])
+      : new Set(['position', 'normal']);
+    for (const a of Object.keys(geo.attributes)) if (!keep.has(a)) geo.deleteAttribute(a);
     if (!geo.attributes.normal) geo.computeVertexNormals();
+    // BufferGeometryUtils requires compatible attribute layouts; distinct
+    // material objects with identical names must not be accidentally merged.
+    const layout = authored ? Object.entries(geo.attributes).sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, a]) => [name, a.itemSize, a.normalized, a.array.constructor.name, a.gpuType].join(':')).join('|') : '';
+    const key = authored ? (obj.material?.uuid || 'unnamed') + '|' + layout
+      : obj.material?.name || 'unnamed';
     geo.applyMatrix4(mat);
     if (!groups.has(key)) groups.set(key, { material: obj.material, geometries: [] });
     groups.get(key).geometries.push(geo);
@@ -60,13 +112,7 @@ function buildParts(root, spec) {
     geo.computeBoundingSphere();
     return {
       geo,
-      mat: celMaterial(source?.color?.clone() || new THREE.Color('#ffffff'), {
-        emissive: source?.emissive?.clone() || new THREE.Color('#000000'),
-        emissiveIntensity: source?.emissiveIntensity ?? 1,
-        transparent: !!source?.transparent,
-        opacity: source?.opacity ?? 1,
-        side: THREE.DoubleSide,
-      }),
+      mat: groveMaterial(source, mode),
       m: new THREE.Matrix4(),
     };
   });
@@ -131,6 +177,7 @@ export async function installGroveProps(world, { full = false } = {}) {
     world.props[type] = { ...world.props[type], parts, tint: -1 };
   }
   world.groveStatus = 'glb';
+  world.groveMaterialMode = groveMaterialMode;
   world.groveCounts = Object.fromEntries(Object.entries(staged).map(([type, p]) => [type, p.length]));
   if (!full) return world.groveCounts;
 
