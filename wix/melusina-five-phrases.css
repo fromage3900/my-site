@@ -1,0 +1,15 @@
+/* Wintertide folio. Local to the existing character page. */
+#five-phrases {scroll-margin-top:5.5rem}
+.carillon-study__layout {display:grid;grid-template-columns:minmax(0,2.45fr) minmax(0,1fr);align-items:start;gap:clamp(1.1rem,3.5vw,3.4rem)}
+.carillon-study__layout figure {margin:0;min-width:0}
+.carillon-study video,.carillon-study__print img {display:block;width:100%;height:auto;border:1px solid rgba(222,171,196,.35);background:#f9e8ef}
+.carillon-study__print a {display:block}
+.carillon-study__layout figcaption {max-width:62ch;margin-top:.75rem;font:normal 1.03rem/1.5 Georgia,"Times New Roman",serif}
+.carillon-study__layout figcaption em {color:#f6cbdc}
+.carillon-study__links {display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 2rem;margin:1.5rem 0 0}
+.carillon-study__links a,.carillon-study__jump {display:inline-block;color:#f6cbdd;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.carillon-study__links a {padding:.52rem 0}
+.carillon-study__jump {margin-top:1.2rem;padding:.4rem 0}
+.carillon-study__links a:focus-visible,.carillon-study__print a:focus-visible,.carillon-study__jump:focus-visible {outline:2px solid #e9a6c4;outline-offset:5px}
+.carillon-study__format {font-size:.9em}
+@media(max-width:720px){.carillon-study__layout{grid-template-columns:1fr}.carillon-study__print{display:grid;grid-template-columns:minmax(90px,36%) 1fr;align-items:center;gap:1rem}.carillon-study__print figcaption{margin:0}.carillon-study__links{display:grid;gap:.1rem}}

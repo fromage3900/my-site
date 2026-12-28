@@ -15,6 +15,44 @@
     "unverified": "No defensible material assignment can be made from current evidence."
   },
   "entries": {
+    "carillon_folio": {
+      "path": "../generated/assets/character/carillon-study/motion-folio.jpg",
+      "display_name": "A turn of the wrist",
+      "evidence": {
+        "status": "accepted",
+        "note": "The contacts and hair comparison are offline evaluated poses, not a game capture."
+      },
+      "asset": {
+        "asset_id": "melusina",
+        "label": "Melusina",
+        "status": "metadata_supported",
+        "note": "Contact v6 character study and Carillon v08 open form."
+      },
+      "material": {
+        "status": "visual_only",
+        "label": "Offline motion review",
+        "note": "Not an Unreal material or dynamics comparison."
+      }
+    },
+    "carillon_contacts": {
+      "path": "../generated/assets/character/carillon-study/contact-sheet.png",
+      "display_name": "Five Carillon contact poses",
+      "evidence": {
+        "status": "accepted",
+        "note": "Five authored source clips, the open v08 form and the full joint reference; no claim of in-game contact."
+      },
+      "asset": {
+        "asset_id": "melusina",
+        "label": "Melusina",
+        "status": "metadata_supported",
+        "note": "Contact v6 character study and Carillon v08 open form."
+      },
+      "material": {
+        "status": "visual_only",
+        "label": "Offline motion review",
+        "note": "Not an Unreal material or dynamics comparison."
+      }
+    },
     "melusina_cam_beauty_20260813": {
       "path": "../generated/assets/character/melusina_cam_beauty_nikki_2026-08-13.png",
       "display_name": "Melusina \u00b7 Cam_Beauty lookdev",
